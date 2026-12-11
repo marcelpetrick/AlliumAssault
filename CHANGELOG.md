@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.5] — 2026-12-11
+
+- Give the simulated AI-vs-AI matches at each difficulty an explicit time budget, as the generated-map
+  match already had, so the unit suite no longer times out on a busy machine.
+
 ## [1.84.4] — 2026-12-11
 
 - Update the development dependency overrides for minimatch to 11.0.12 and cross-spawn to 7.1.2 to address npm security advisories.

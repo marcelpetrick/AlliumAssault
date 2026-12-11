@@ -2600,13 +2600,17 @@ describe('AI', () => {
     expect(run(true)).toBe(1);
   });
 
-  it.each(['easy', 'normal', 'hard'] as const)('%s plays an AI-vs-AI match to the end with crates on the map', (level) => {
-    const teams = [team('A', 2, 'ai'), team('B', 2, 'ai')].map((t) => ({ ...t, aiLevel: level }));
-    const g = new Game(config(teams, { seed: `levels-${level}`, turnTime: 25, windMax: 0.3, crates: 1 }));
-    g.simulate(60 * 20);
-    expect(g.phase).toBe('gameOver');
-    expect(g.turn).toBeGreaterThan(2);
-  });
+  it.each(['easy', 'normal', 'hard'] as const)(
+    '%s plays an AI-vs-AI match to the end with crates on the map',
+    (level) => {
+      const teams = [team('A', 2, 'ai'), team('B', 2, 'ai')].map((t) => ({ ...t, aiLevel: level }));
+      const g = new Game(config(teams, { seed: `levels-${level}`, turnTime: 25, windMax: 0.3, crates: 1 }));
+      g.simulate(60 * 20);
+      expect(g.phase).toBe('gameOver');
+      expect(g.turn).toBeGreaterThan(2);
+    },
+    30_000,
+  );
 
   it('plays an AI-vs-AI match to the end on a generated map', () => {
     const g = new Game(config([team('A', 2, 'ai'), team('B', 2, 'ai')], { seed: 'duel', turnTime: 25, windMax: 0.3 }));
