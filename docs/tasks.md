@@ -12,6 +12,7 @@ Status: ☐ open · ☑ done
 
 | #    | Task                                                                                                            | Status | Version        |
 | ---- | --------------------------------------------------------------------------------------------------------------- | ------ | -------------- |
+| T179 | Patch the minimatch and cross-spawn development dependencies                                                    | ☑      | 1.84.4         |
 | T64  | Review and apply October dependency updates                                                                     | ☑      | 1.78.6         |
 | T0   | Task list in `tasks.md`, kept current with every commit                                                         | ☑      | 1.1.12, 1.4.1  |
 | T1   | Fix buddies floating after the ground below is blasted away                                                     | ☑      | 1.1.13         |

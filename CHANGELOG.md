@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.4] — 2026-12-11
+
+- Update the development dependency overrides for minimatch to 11.0.12 and cross-spawn to 7.1.2 to address npm security advisories.
+
 ## [1.84.3] — 2026-11-27
 
 - Update Babylon.js to 9.38.0, ESLint to 10.16.0, Vite to 8.4.0, Vitest and its V8 coverage
