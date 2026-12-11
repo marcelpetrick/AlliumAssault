@@ -12,6 +12,7 @@ Status: ☐ open · ☑ done
 
 | #    | Task                                                                                                            | Status | Version        |
 | ---- | --------------------------------------------------------------------------------------------------------------- | ------ | -------------- |
+| T185 | Redraw the history chart and refresh media provenance                                                           | ☑      | 1.84.10        |
 | T184 | README badges for measured core line and branch coverage                                                        | ☑      | 1.84.9         |
 | T183 | Raise core coverage to 99% and enforce it                                                                       | ☑      | 1.84.8         |
 | T182 | Move `linkedin/` into `docs/` and fix the turn state diagram                                                    | ☑      | 1.84.7         |

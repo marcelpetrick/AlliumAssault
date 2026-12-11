@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.10] — 2026-12-11
+
+- Redraw the README history chart with the new coverage measurements and the 99% threshold, and
+  refresh the media manifest's provenance for this build. No media was recaptured.
+
 ## [1.84.9] — 2026-12-11
 
 - Show the measured core line and branch coverage as README badges. The Pages deployment of each
