@@ -50,6 +50,12 @@ jobs:
       - run: npm run typecheck
       # Coverage, not just the tests: this is where the enforced thresholds are checked.
       - run: npm run coverage
+      - name: Upload coverage summary
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-summary
+          path: coverage/coverage-summary.json
+          retention-days: 30
       - run: npm run build
 
       - name: Install Google Chrome for Playwright

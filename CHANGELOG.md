@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.9] — 2026-12-11
+
+- Show the measured core line and branch coverage as README badges. The Pages deployment of each
+  release publishes Shields.io endpoint files from that release's coverage run, and CI keeps the
+  coverage summary of every push as a workflow artifact.
+
 ## [1.84.8] — 2026-12-11
 
 - Cover the remaining reachable edge cases of the rules core: island regeneration when a seed has

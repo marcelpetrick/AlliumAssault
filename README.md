@@ -2,6 +2,8 @@
 
 [![Play in browser](https://img.shields.io/badge/play-in%20your%20browser-ff6f91?logo=googlechrome&logoColor=white)](https://marcelpetrick.github.io/AlliumAssault/)
 [![CI](https://github.com/marcelpetrick/AlliumAssault/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/marcelpetrick/AlliumAssault/actions/workflows/ci.yml)
+[![Core line coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fmarcelpetrick.github.io%2FAlliumAssault%2Fbadges%2Fcore-lines.json)](https://github.com/marcelpetrick/AlliumAssault/actions/workflows/pages.yml)
+[![Core branch coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fmarcelpetrick.github.io%2FAlliumAssault%2Fbadges%2Fcore-branches.json)](https://github.com/marcelpetrick/AlliumAssault/actions/workflows/pages.yml)
 [![GitHub Pages](https://img.shields.io/github/actions/workflow/status/marcelpetrick/AlliumAssault/pages.yml?label=GitHub%20Pages&logo=github)](https://github.com/marcelpetrick/AlliumAssault/actions/workflows/pages.yml)
 [![Release](https://img.shields.io/github/v/release/marcelpetrick/AlliumAssault)](https://github.com/marcelpetrick/AlliumAssault/releases/latest)
 [![Release build](https://img.shields.io/github/actions/workflow/status/marcelpetrick/AlliumAssault/release.yml?label=Release%20build&logo=github)](https://github.com/marcelpetrick/AlliumAssault/actions/workflows/release.yml)

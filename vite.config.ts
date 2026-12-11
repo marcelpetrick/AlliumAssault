@@ -17,7 +17,7 @@ export default defineConfig({
     passWithNoTests: true,
     coverage: {
       provider: 'v8',
-      reporter: ['text-summary', 'text', 'html', 'lcov'],
+      reporter: ['text-summary', 'text', 'html', 'lcov', 'json-summary'],
       reportsDirectory: 'coverage',
       // Only the game rules are unit tested. `src/render`, `src/ui`, `src/app.ts` and `src/audio.ts`
       // need a GPU context or the DOM, so they are covered by the Playwright suite in `e2e/`
