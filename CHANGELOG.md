@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.8] — 2026-12-11
+
+- Cover the remaining reachable edge cases of the rules core: island regeneration when a seed has
+  too few safe starts, guided sheep that outlive the guiding phase, a flamethrower or rope whose
+  buddy dies, chained crate blasts, the jetpack settle cap, and AI decisions on allied blasts,
+  mystery boxes, crates to the right and abandoned rope fetches.
+- Raise the enforced core coverage thresholds from 98.1% to 99% for statements, branches,
+  functions and lines (measured: 99.85%, 99.15%, 100% and 99.95%).
+
 ## [1.84.7] — 2026-12-11
 
 - Move the social clips, Gource renders and their capture scripts from `linkedin/` into

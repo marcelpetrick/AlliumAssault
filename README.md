@@ -291,7 +291,7 @@ for this media refresh.
 
 The bands count lines in the rules core, renderer, app/UI, unit tests and browser tests. Coverage
 uses cached historical measurements plus the verified latest gameplay commit; the dashed line
-reads the current **98.1%** threshold directly from the configuration. Historical measurements
+reads the current **99%** threshold directly from the configuration. Historical measurements
 are dated observations, not claims about the current build.
 
 ```bash

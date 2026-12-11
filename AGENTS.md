@@ -108,7 +108,7 @@ python3 scripts/history_chart.py                 # redraw the README history cha
   collection, landing and damage, including hazards and faction allies.
 - **Factions:** friendly fire remains enabled. Allies share victory but retain team turns and ammo.
   Homing locks and AI targeting reject faction allies; allied kills must not earn enemy-kill awards.
-- **Verification:** `npm run verify` must be green before every commit. All four core coverage thresholds are 98.1%. Add or update unit tests
+- **Verification:** `npm run verify` must be green before every commit. All four core coverage thresholds are 99%. Add or update unit tests
   for rule changes and E2E checks for user-visible flows.
 - **E2E in headless Chrome** renders with SwiftShader at about 2 fps: drive tests through
   `window.__allium` (`state()`, `startMatch()`, `fastForward()`, `stepFrames()`) instead of

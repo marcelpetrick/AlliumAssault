@@ -33,7 +33,7 @@ REUSE licence check and a workflow lint.
 - **No non-null assertions in `src/`.** Use `defined()` from `src/core/assert.ts` or `query()` from
   `src/ui/dom.ts`, which fail with a message that says what was missing.
 - **Tests come with the change.** Rules get unit tests; anything a player can see gets a browser
-  test. Core coverage is enforced at 98.1% for statements, branches, functions and lines.
+  test. Core coverage is enforced at 99% for statements, branches, functions and lines.
 - **Presentation never switches on a weapon id.** Weapons describe themselves through `look` keys
   that the renderer and the synthesizer map to models and sounds.
 - **Every commit bumps the version** in `package.json` and `package-lock.json` and adds a

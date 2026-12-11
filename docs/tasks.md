@@ -12,6 +12,7 @@ Status: ☐ open · ☑ done
 
 | #    | Task                                                                                                            | Status | Version        |
 | ---- | --------------------------------------------------------------------------------------------------------------- | ------ | -------------- |
+| T183 | Raise core coverage to 99% and enforce it                                                                       | ☑      | 1.84.8         |
 | T182 | Move `linkedin/` into `docs/` and fix the turn state diagram                                                    | ☑      | 1.84.7         |
 | T181 | December dependency refresh: Babylon.js, Playwright, Vite, linters and workflow actions                         | ☑      | 1.84.6         |
 | T180 | Give the AI-vs-AI difficulty simulations an explicit test time budget                                           | ☑      | 1.84.5         |
