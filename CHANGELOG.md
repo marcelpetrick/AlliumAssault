@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.6] — 2026-12-11
+
+- Update Babylon.js to 9.39.0, Playwright to 1.66.0, Vite to 8.4.2, typescript-eslint to 8.75.0,
+  Prettier to 3.10.2, Stylelint to 18.2.0, globals to 17.15.0, the Node 24 typings to 24.19.5 and
+  the re2js override to 2.11.0.
+- Update the setup-node and actionlint workflow actions to their latest releases.
+- Keep TypeScript at 6.0.3, the newest release inside typescript-eslint’s supported range, and the
+  cross-spawn override on 7.x, the major its dependents require.
+- Raise the chunk size warning to 1,950 kB: Babylon.js 9.39 adds 52 kB to the entry script.
+
 ## [1.84.5] — 2026-12-11
 
 - Give the simulated AI-vs-AI matches at each difficulty an explicit time budget, as the generated-map

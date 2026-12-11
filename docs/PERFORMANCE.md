@@ -20,6 +20,12 @@ result in Chrome DevTools (Performance → Load profile):
 node --cpu-prof --cpu-prof-dir=.profile ./node_modules/vitest/vitest.mjs run --config bench/vitest.config.ts
 ```
 
+## Startup JavaScript — 11 December 2026
+
+Babylon.js 9.39.0 grows the entry script from 1,882 kB (9.38.1) to 1,934 kB, 488 kB gzipped as
+reported by Vite, with the game code unchanged. The chunk warning threshold moves to 1,950 kB so it
+still sits just above the measured entry size.
+
 ## Startup JavaScript — 27 November 2026
 
 The v1.84.2 release loaded 1,878 kB of JavaScript across the entry script and ten module preloads.

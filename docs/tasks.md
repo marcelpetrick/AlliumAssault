@@ -12,6 +12,7 @@ Status: ☐ open · ☑ done
 
 | #    | Task                                                                                                            | Status | Version        |
 | ---- | --------------------------------------------------------------------------------------------------------------- | ------ | -------------- |
+| T181 | December dependency refresh: Babylon.js, Playwright, Vite, linters and workflow actions                         | ☑      | 1.84.6         |
 | T180 | Give the AI-vs-AI difficulty simulations an explicit test time budget                                           | ☑      | 1.84.5         |
 | T179 | Patch the minimatch and cross-spawn development dependencies                                                    | ☑      | 1.84.4         |
 | T64  | Review and apply October dependency updates                                                                     | ☑      | 1.78.6         |
