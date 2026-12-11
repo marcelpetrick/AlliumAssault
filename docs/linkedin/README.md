@@ -34,7 +34,7 @@ are illustrative overlays. Gameplay runs locally against a production preview du
 
 The current game has 26 weapons, optional named factions, a six-second jetpack, a starting homing
 rocket, varied terrain and improved crate/rope AI. The full game still needs keyboard and mouse;
-a touchscreen overlay is only a [design study](../docs/touchdisplay-support.md).
+a touchscreen overlay is only a [design study](../touchdisplay-support.md).
 
 ## Gource history clips
 
@@ -58,8 +58,8 @@ node linkedin/capture-clip-c.mjs http://localhost:4173
 ```
 
 Set `ALLIUM_CAPTURE_HEADED=1` to use a headed GPU-backed Chrome session; prefix with `xvfb-run -a`
-on Linux without a display. The [complete refresh command](../docs/MEDIA.md) captures these videos,
+on Linux without a display. The [complete refresh command](../MEDIA.md) captures these videos,
 all game screenshots and GIFs, and records file hashes, dimensions and duration in the manifest.
 Fixed seeds, authored weapon arenas and fixed simulation steps keep the action reproducible.
 Caption overlays advance per captured frame. Actual GIF demonstrations of the new AI, terrain,
-factions and water are available in the [feature gallery](../docs/MEDIA.md#feature-animations).
+factions and water are available in the [feature gallery](../MEDIA.md#feature-animations).

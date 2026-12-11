@@ -5,13 +5,13 @@
  * Clip C — "it is just a link": twenty seconds built around the one thing the other two only claim.
  *
  *   npm run build && npm run preview        (in another terminal)
- *   node linkedin/capture-clip-c.mjs [url]  default http://localhost:4173
+ *   node docs/linkedin/capture-clip-c.mjs [url]  default http://localhost:4173
  *
  * The whole clip plays inside browser chrome: the address bar types the URL, a cursor clicks Quick
  * Match, and the game is running seconds later. Nothing is installed, nothing is signed into, and
  * the tab stays on screen the entire time so a muted viewer cannot miss where this runs.
  *
- * Output: linkedin/clip-c-browser.mp4 (1080x1350, 4:5, 30 fps, H.264) and clip-c-poster.jpg.
+ * Output: docs/linkedin/clip-c-browser.mp4 (1080x1350, 4:5, 30 fps, H.264) and clip-c-poster.jpg.
  */
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';

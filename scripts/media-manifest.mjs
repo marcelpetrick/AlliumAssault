@@ -19,7 +19,7 @@ for (const path of runtime) hash.update(path).update('\0').update(readFileSync(p
 hash.update(JSON.stringify({ dependencies: pkg.dependencies, overrides: pkg.overrides }));
 const index = readFileSync('dist/index.html', 'utf8');
 const entry = index.match(/src="\.\/([^"]+\.js)"/)[1];
-const assets = ['docs/screenshots', 'docs/weapons', 'docs/features', 'linkedin']
+const assets = ['docs/screenshots', 'docs/weapons', 'docs/features', 'docs/linkedin']
   .flatMap(files)
   .filter((p) => /\.(png|jpg|gif|mp4)$/.test(p))
   .sort();

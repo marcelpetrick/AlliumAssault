@@ -5,13 +5,13 @@
  * Clip B — "the ship log": the same twenty seconds cut as a release trailer for a developer feed.
  *
  *   npm run build && npm run preview        (in another terminal)
- *   node linkedin/capture-clip-b.mjs [url]  default http://localhost:4173
+ *   node docs/linkedin/capture-clip-b.mjs [url]  default http://localhost:4173
  *
  * Where clip A tours the game, this one tells the build story: it opens on day one's four weapons,
  * runs a hard-cut montage of five of the twenty-two that followed while a counter climbs 04 → 26,
  * then lands on what the repository can prove — commits, tests, licence — and the call to action.
  *
- * Output: linkedin/clip-b-shiplog.mp4 (1080x1350, 4:5, 30 fps, H.264) and clip-b-poster.jpg.
+ * Output: docs/linkedin/clip-b-shiplog.mp4 (1080x1350, 4:5, 30 fps, H.264) and clip-b-poster.jpg.
  */
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';

@@ -55,9 +55,9 @@ try {
     'scripts/capture-weapons.mjs',
     'scripts/capture-features.mjs',
     'scripts/check-firefox-fire.mjs',
-    'linkedin/capture-clip.mjs',
-    'linkedin/capture-clip-b.mjs',
-    'linkedin/capture-clip-c.mjs',
+    'docs/linkedin/capture-clip.mjs',
+    'docs/linkedin/capture-clip-b.mjs',
+    'docs/linkedin/capture-clip-c.mjs',
   ])
     if (!metadataOnly) await capture(script);
   // Create the linked manifest before documentation tests run; update it after the chart changes.

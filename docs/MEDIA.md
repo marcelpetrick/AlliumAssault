@@ -80,9 +80,9 @@ npm run capture-media -- http://localhost:4174
 npm run capture-weapons -- http://localhost:4174
 npm run capture-features -- http://localhost:4174
 xvfb-run -a node scripts/check-firefox-fire.mjs http://localhost:4174
-node linkedin/capture-clip.mjs http://localhost:4174
-node linkedin/capture-clip-b.mjs http://localhost:4174
-node linkedin/capture-clip-c.mjs http://localhost:4174
+node docs/linkedin/capture-clip.mjs http://localhost:4174
+node docs/linkedin/capture-clip-b.mjs http://localhost:4174
+node docs/linkedin/capture-clip-c.mjs http://localhost:4174
 python3 scripts/history_chart.py --no-measure
 npm run media-manifest
 ```
@@ -94,16 +94,16 @@ headless fallback. Headed Firefox uses its ordinary WebGL preferences.
 
 ## What each script owns
 
-| Script                           | Outputs                                                                |
-| -------------------------------- | ---------------------------------------------------------------------- |
-| `scripts/capture-media.mjs`      | README JPEG screenshots and `screenshots/battle.gif`                   |
-| `scripts/capture-weapons.mjs`    | One GIF per selectable weapon in `weapons/`                            |
-| `scripts/capture-features.mjs`   | Five feature GIFs and four landscape screenshots                       |
-| `scripts/check-firefox-fire.mjs` | Three Firefox fire PNGs at two quality budgets/resolutions             |
-| `scripts/history_chart.py`       | `screenshots/history.png` and measured coverage cache                  |
-| `linkedin/capture-clip*.mjs`     | Three MP4 social clips and their JPEG posters                          |
-| `linkedin/render-gource.sh`      | Six Gource MP4s of the repository history                              |
-| `scripts/media-manifest.mjs`     | File hashes, dimensions, frame counts, duration and capture provenance |
+| Script                            | Outputs                                                                |
+| --------------------------------- | ---------------------------------------------------------------------- |
+| `scripts/capture-media.mjs`       | README JPEG screenshots and `screenshots/battle.gif`                   |
+| `scripts/capture-weapons.mjs`     | One GIF per selectable weapon in `weapons/`                            |
+| `scripts/capture-features.mjs`    | Five feature GIFs and four landscape screenshots                       |
+| `scripts/check-firefox-fire.mjs`  | Three Firefox fire PNGs at two quality budgets/resolutions             |
+| `scripts/history_chart.py`        | `screenshots/history.png` and measured coverage cache                  |
+| `docs/linkedin/capture-clip*.mjs` | Three MP4 social clips and their JPEG posters                          |
+| `docs/linkedin/render-gource.sh`  | Six Gource MP4s of the repository history                              |
+| `scripts/media-manifest.mjs`      | File hashes, dimensions, frame counts, duration and capture provenance |
 
 Weapon GIFs use 480-pixel width, ten frames per second and up to 96 colours. Feature GIFs use
 640-pixel width; the battle clip uses 640 pixels and twelve frames per second. The final jetpack

@@ -5,12 +5,12 @@
  * Clip A — "the tour": twenty seconds that show the game is real and playable.
  *
  *   npm run build && npm run preview      (in another terminal)
- *   node linkedin/capture-clip.mjs [url]  default http://localhost:4173
+ *   node docs/linkedin/capture-clip.mjs [url]  default http://localhost:4173
  *
  * Five scenes: the headline over a live battle, the custom match menu, banana bomb, air strike and
  * the sheep. Written for a muted autoplay feed, so every scene carries its own caption.
  *
- * Output: linkedin/clip-a-tour.mp4 (1080x1350, 4:5, 30 fps, H.264) and clip-a-poster.jpg.
+ * Output: docs/linkedin/clip-a-tour.mp4 (1080x1350, 4:5, 30 fps, H.264) and clip-a-poster.jpg.
  */
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';

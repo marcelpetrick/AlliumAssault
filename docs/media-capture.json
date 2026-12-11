@@ -575,7 +575,7 @@
       "modifiedAt": "2026-10-14T11:33:10.122Z"
     },
     {
-      "path": "linkedin/clip-a-poster.jpg",
+      "path": "docs/linkedin/clip-a-poster.jpg",
       "sha256": "2d7fe3930b02ab1ed1c6136008582fc8f0f04d5feaaf7d0cdcac1ac264333303",
       "bytes": 105263,
       "width": 1080,
@@ -586,7 +586,7 @@
       "modifiedAt": "2026-10-14T11:55:49.481Z"
     },
     {
-      "path": "linkedin/clip-a-tour.mp4",
+      "path": "docs/linkedin/clip-a-tour.mp4",
       "sha256": "11dde3a010116c9f706153dcbe1d02b2eda2751933fdcbfc7dab5d7a64db35d4",
       "bytes": 8367795,
       "width": 1080,
@@ -597,7 +597,7 @@
       "modifiedAt": "2026-10-14T11:55:49.165Z"
     },
     {
-      "path": "linkedin/clip-b-poster.jpg",
+      "path": "docs/linkedin/clip-b-poster.jpg",
       "sha256": "31fee5f1505a2b68e678ee86e7584056e61d53ddb4a65e46b36d55061d6e4758",
       "bytes": 140161,
       "width": 1080,
@@ -608,7 +608,7 @@
       "modifiedAt": "2026-10-14T11:42:38.798Z"
     },
     {
-      "path": "linkedin/clip-b-shiplog.mp4",
+      "path": "docs/linkedin/clip-b-shiplog.mp4",
       "sha256": "78bf10e7c273c31e5a3e1bf6dccfca12d3c07d60b8a1c273e72caf9300933b83",
       "bytes": 8791788,
       "width": 1080,
@@ -619,7 +619,7 @@
       "modifiedAt": "2026-10-14T11:42:38.540Z"
     },
     {
-      "path": "linkedin/clip-c-browser.mp4",
+      "path": "docs/linkedin/clip-c-browser.mp4",
       "sha256": "d0939be8a2494ee40f857c416612a9dbf7d491976205d4ab3aaf86fa7494c091",
       "bytes": 6227576,
       "width": 1080,
@@ -630,7 +630,7 @@
       "modifiedAt": "2026-10-14T11:46:50.865Z"
     },
     {
-      "path": "linkedin/clip-c-poster.jpg",
+      "path": "docs/linkedin/clip-c-poster.jpg",
       "sha256": "e357fd6bc4faf53c18d89f4a367171ae9286a64bd4d3e74cc452fb9b1bf78033",
       "bytes": 140714,
       "width": 1080,
@@ -641,7 +641,7 @@
       "modifiedAt": "2026-10-14T11:46:51.150Z"
     },
     {
-      "path": "linkedin/gource-bloom.mp4",
+      "path": "docs/linkedin/gource-bloom.mp4",
       "sha256": "e7a5053bdbea9415e58fed99cd02a6d8498a96da15e1541052229b733799d98c",
       "bytes": 5895643,
       "width": 1080,
@@ -652,7 +652,7 @@
       "modifiedAt": "2026-10-15T15:46:14.888Z"
     },
     {
-      "path": "linkedin/gource-garlic.mp4",
+      "path": "docs/linkedin/gource-garlic.mp4",
       "sha256": "2a85fd6b2fb29af84ba6575bb6077a7e71d1fea54dae8f19281c6e6188c06ef6",
       "bytes": 5568511,
       "width": 1080,
@@ -663,7 +663,7 @@
       "modifiedAt": "2026-10-15T15:46:38.318Z"
     },
     {
-      "path": "linkedin/gource-glow.mp4",
+      "path": "docs/linkedin/gource-glow.mp4",
       "sha256": "cf14631ac78b04664e38f8ce0148dd9afc8c28eca922b6543d46ff1dbd5f4aa2",
       "bytes": 4393300,
       "width": 1080,
@@ -674,7 +674,7 @@
       "modifiedAt": "2026-10-15T15:49:00.670Z"
     },
     {
-      "path": "linkedin/gource-minimal.mp4",
+      "path": "docs/linkedin/gource-minimal.mp4",
       "sha256": "d0edb3bc89472d42f31bfb5121005646b2d8045e3b2f52a4d0c8457ccbc048be",
       "bytes": 1789377,
       "width": 1080,
@@ -685,7 +685,7 @@
       "modifiedAt": "2026-10-15T15:48:39.040Z"
     },
     {
-      "path": "linkedin/gource-names.mp4",
+      "path": "docs/linkedin/gource-names.mp4",
       "sha256": "6a9352657dda85261efb8287b521cb503e4a5c1c197a8c1834460d94fae696a8",
       "bytes": 7771140,
       "width": 1080,
@@ -696,7 +696,7 @@
       "modifiedAt": "2026-10-15T19:36:42.644Z"
     },
     {
-      "path": "linkedin/gource-wide.mp4",
+      "path": "docs/linkedin/gource-wide.mp4",
       "sha256": "89cc42ed6b8f6420a2c016bb6727b7d869d756628cb57240df4f0008cfbe292f",
       "bytes": 9223193,
       "width": 1920,

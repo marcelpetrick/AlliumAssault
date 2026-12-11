@@ -255,8 +255,8 @@ stateDiagram-v2
   aiming --> spraying: flamethrower opened
   spraying --> retreat: after 3 s of fuel
   aiming --> jetpacking: jetpack launched
-  jetpacking --> aiming: landed safely; may still attack
-  jetpacking --> settling: timeout or damage; descent governor persists until landing
+  jetpacking --> aiming: landed safely, may still attack
+  jetpacking --> settling: timeout or damage, descent governor persists until landing
   aiming --> roping: hook fired
   roping --> aiming: landed again — the rope is a utility, not the turn's shot
   roping --> settling: turn time runs out mid-swing

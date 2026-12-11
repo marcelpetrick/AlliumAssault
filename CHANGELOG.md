@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.7] — 2026-12-11
+
+- Move the social clips, Gource renders and their capture scripts from `linkedin/` into
+  `docs/linkedin/` and update every script, manifest, lint and REUSE path that names them.
+- Fix the turn state diagram in the architecture document: semicolons in two transition labels
+  ended the Mermaid statements early and drew nine stray states. A documentation test now
+  rejects semicolons in state transition labels.
+
 ## [1.84.6] — 2026-12-11
 
 - Update Babylon.js to 9.39.0, Playwright to 1.66.0, Vite to 8.4.2, typescript-eslint to 8.75.0,

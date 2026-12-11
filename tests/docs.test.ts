@@ -186,6 +186,26 @@ describe('every document', () => {
   });
 });
 
+describe('Mermaid state diagrams', () => {
+  /**
+   * Mermaid ends a statement at a semicolon, even inside a transition label, and draws every word
+   * after it as a state of its own. The renderer reports no error; the diagram just grows a row of
+   * stray boxes.
+   */
+  it('keep semicolons out of transition labels', () => {
+    const offenders: string[] = [];
+    for (const path of documents()) {
+      let inState = false;
+      for (const [i, line] of readFileSync(path, 'utf8').split('\n').entries()) {
+        if (line.startsWith('```')) inState = false;
+        if (line.trim().startsWith('stateDiagram')) inState = true;
+        else if (inState && line.includes('-->') && line.includes(';')) offenders.push(`${path}:${i + 1}`);
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+});
+
 describe('local documentation links', () => {
   it('resolves Markdown, reference and HTML file/image targets, including historical documents', () => {
     const broken: string[] = [];

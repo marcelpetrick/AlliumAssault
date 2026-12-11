@@ -4,17 +4,17 @@
 #
 # Render the repository history as ten-second Gource clips for LinkedIn.
 #
-#   linkedin/render-gource.sh            render every preset
-#   linkedin/render-gource.sh bloom      render one preset
+#   docs/linkedin/render-gource.sh            render every preset
+#   docs/linkedin/render-gource.sh bloom      render one preset
 #
 # Needs gource and ffmpeg (the "names" preset also python3 with Pillow). Gource renders through SDL's offscreen driver, so no display is
 # needed. The whole history is squeezed into about nine seconds; the last second holds the
-# finished tree. Output: linkedin/gource-*.mp4.
+# finished tree. Output: docs/linkedin/gource-*.mp4.
 
 set -euo pipefail
 
 cd "$(git rev-parse --show-toplevel)"
-OUT=linkedin
+OUT=docs/linkedin
 DURATION=10
 FPS=60
 FONT=/usr/share/fonts/noto/NotoSans-Bold.ttf
