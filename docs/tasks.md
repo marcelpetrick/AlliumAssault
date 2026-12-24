@@ -12,6 +12,7 @@ Status: ☐ open · ☑ done
 
 | #    | Task                                                                                                            | Status | Version        |
 | ---- | --------------------------------------------------------------------------------------------------------------- | ------ | -------------- |
+| T204 | Make the self-destruct browser test independent of render speed                                                 | ☑      | 1.84.29        |
 | T203 | Keep the chunk size warning just above the restored scenery build                                               | ☑      | 1.84.28        |
 | T202 | Keep the turn-state diagram to real phases                                                                      | ☑      | 1.84.27        |
 | T201 | Fix the social clip commands and index the media kit                                                            | ☑      | 1.84.26        |

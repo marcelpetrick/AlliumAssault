@@ -495,6 +495,10 @@ test('self-destruct: siren, the buddy is gone and the nearby enemy badly hurt', 
   await expect(page.locator('.floater', { hasText: 'Oh no!' }).first()).toBeVisible();
   expect((await state(page)).buddies.find((b) => b.name === bomber.name)!.alive).toBe(true);
   await waitForSound(page, 'beep');
+  // The rest of the three-second countdown on the game clock: a slow renderer needs far longer.
+  await page.evaluate(() => {
+    window.__allium.fastForward(3);
+  });
   await waitForSound(page, 'explosion', played(before, 'explosion') + 1);
   const s = await state(page);
   expect(s.buddies.find((b) => b.name === bomber.name)!.alive).toBe(false);

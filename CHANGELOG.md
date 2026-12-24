@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.29] — 2026-12-24
+
+- Run the self-destruct countdown of the browser test on the game clock, so that a slow renderer no
+  longer times it out.
+
 ## [1.84.28] — 2026-12-24
 
 - Raise the chunk size warning to 1,960 kB: the Babylon.js module behind the restored trees and
