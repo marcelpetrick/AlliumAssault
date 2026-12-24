@@ -12,6 +12,7 @@ Status: ☐ open · ☑ done
 
 | #    | Task                                                                                                            | Status | Version        |
 | ---- | --------------------------------------------------------------------------------------------------------------- | ------ | -------------- |
+| T202 | Keep the turn-state diagram to real phases                                                                      | ☑      | 1.84.27        |
 | T201 | Fix the social clip commands and index the media kit                                                            | ☑      | 1.84.26        |
 | T200 | Bring rules, controls and sounds in the docs in line with the code                                              | ☑      | 1.84.25        |
 | T199 | Make the architecture diagrams readable                                                                         | ☑      | 1.84.24        |

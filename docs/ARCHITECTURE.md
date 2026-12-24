@@ -82,13 +82,13 @@ flowchart TB
   classDef component fill:#85bbf0,stroke:#5d82a8,color:#000
 ```
 
-| Container   | Path                        | May import                                                                   |
-| ----------- | --------------------------- | ---------------------------------------------------------------------------- |
-| Game core   | `src/core/`                 | only other core modules and `simplex-noise` — **no Babylon, no DOM**         |
-| 3D renderer | `src/render/`               | core (read-only), Babylon.js — always per module, never the package root     |
-| UI overlay  | `src/ui/`                   | core, `render/themes` and `render/quality` (Babylon-free), `World` as a type |
-| App shell   | `src/app.ts`, `src/main.ts` | everything                                                                   |
-| Sound       | `src/audio.ts`              | Web Audio only                                                               |
+| Container   | Path                        | May import                                                                            |
+| ----------- | --------------------------- | ------------------------------------------------------------------------------------- |
+| Game core   | `src/core/`                 | only other core modules and `simplex-noise` — **no Babylon, no DOM**                  |
+| 3D renderer | `src/render/`               | core (read-only), Babylon.js — always per module, never the package root              |
+| UI overlay  | `src/ui/`                   | core, `render/themes` and `render/quality` (Babylon-free), `World` as a type, the DOM |
+| App shell   | `src/app.ts`, `src/main.ts` | everything                                                                            |
+| Sound       | `src/audio.ts`              | Web Audio only                                                                        |
 
 Two import rules are checked rather than trusted. `tests/imports.test.ts` fails on
 `from '@babylonjs/core'` anywhere in `src`, because the package root is a barrel that re-exports the
@@ -268,7 +268,6 @@ test hook swaps the real-time loop for exact frames, which is how the README GIF
 ```mermaid
 stateDiagram-v2
   direction LR
-  state "death blast" as exploding
   [*] --> turnStart: beginTurn()
   turnStart --> aiming: after 1.2 s (+1.3 s for a crate, +1.4 s while the Sudden Death water climbs)
   aiming --> retreat: last shot of the weapon fired, mine laid, strike called
@@ -294,8 +293,7 @@ stateDiagram-v2
   aiming --> settling: timer runs out, active buddy hurt or drowned, French Attack, skipTurn()
   retreat --> settling: retreat timer ends or active buddy hurt
   settling --> deaths: everything at rest for 0.6 s (15 s cap)
-  deaths --> exploding: a buddy at 0 HP
-  exploding --> settling: death blast and tombstone
+  deaths --> settling: a buddy at 0 HP explodes
   deaths --> turnStart: two or more opposing factions alive
   deaths --> gameOver: one or no opposing faction alive
   gameOver --> [*]

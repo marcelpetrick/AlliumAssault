@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.27] — 2026-12-24
+
+- Show only the game’s real phases in the turn-state diagram.
+
 ## [1.84.26] — 2026-12-24
 
 - Correct the social clip commands, index the media kit and update the deployment diagram.
