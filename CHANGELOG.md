@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.23] — 2026-12-24
+
+- Record in the review when the trees and ground props disappeared.
+
 ## [1.84.22] — 2026-12-24
 
 - Measure coverage over everything in `src/` instead of the rules core alone, and enforce 99% for

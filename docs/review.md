@@ -151,7 +151,8 @@ same mark on its own. What a frame looks like is still for the browser suite.
 
 The first run found a real defect: `decorations.ts` and `environment.ts` scattered trees and ground
 props through Babylon's thin instances without importing the module that implements them. The calls
-were silent no-ops, so the scenery showed one of each prop instead of hundreds.
+were silent no-ops, so the trees, flowers and grass were gone. The committed screenshots date it: the
+scenery is there on 21 September 2026 with Babylon.js 9.27.1 and missing on 14 October with 9.30.0.
 
 ## Checked and found sound
 

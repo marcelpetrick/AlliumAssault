@@ -12,6 +12,7 @@ Status: ☐ open · ☑ done
 
 | #    | Task                                                                                                            | Status | Version        |
 | ---- | --------------------------------------------------------------------------------------------------------------- | ------ | -------------- |
+| T198 | Record when the scenery disappeared in the review                                                               | ☑      | 1.84.23        |
 | T197 | Enforce 99% coverage over all of `src/`                                                                         | ☑      | 1.84.22        |
 | T196 | Unit test the app shell and entry point                                                                         | ☑      | 1.84.21        |
 | T195 | Unit test the renderer                                                                                          | ☑      | 1.84.20        |
