@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.11] — 2026-12-24
+
+- Use an optional chain for the shadow state, as typescript-eslint 8.76 and later require. This was
+  the CI failure of the grouped tooling update; behavior is unchanged.
+
 ## [1.84.10] — 2026-12-11
 
 - Redraw the README history chart with the new coverage measurements and the 99% threshold, and

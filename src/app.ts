@@ -606,7 +606,7 @@ export class App {
       sound: this.audio.voices,
       // What the running scene was built with, which is not the pending menu choice.
       quality: this.world?.quality ?? this.quality,
-      shadows: this.world !== null && this.world.quality === 'high',
+      shadows: this.world?.quality === 'high',
       camera: this.world?.focusPoint ?? null,
       buddies: (g?.buddies ?? []).map((b) => ({
         id: b.id,
