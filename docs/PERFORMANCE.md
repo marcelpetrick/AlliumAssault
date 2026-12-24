@@ -31,6 +31,9 @@ Babylon.js 9.39.0 grows the entry script from 1,882 kB (9.38.1) to 1,934 kB, 488
 reported by Vite, with the game code unchanged. The chunk warning threshold moves to 1,950 kB so it
 still sits just above the measured entry size.
 
+Importing Babylon's thin-instance module, which the scenery had been missing, brings the entry script
+to 1,948 kB, 491 kB gzipped.
+
 ## Startup JavaScript — 27 November 2026
 
 The v1.84.2 release loaded 1,878 kB of JavaScript across the entry script and ten module preloads.

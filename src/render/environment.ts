@@ -10,6 +10,8 @@ import { Matrix, Quaternion, Vector3 } from '@babylonjs/core/Maths/math.vector';
 import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
 import { MeshBuilder } from '@babylonjs/core/Meshes/meshBuilder';
+// Installs the thin-instance methods on Mesh; without it every scattered prop is silently dropped.
+import '@babylonjs/core/Meshes/thinInstanceMesh';
 import { createNoise2D } from 'simplex-noise';
 import { defined } from '../core/assert';
 import { mulberry32 } from '../core/rng';
