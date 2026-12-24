@@ -22,17 +22,15 @@ node --cpu-prof --cpu-prof-dir=.profile ./node_modules/vitest/vitest.mjs run --c
 
 ## Startup JavaScript — 24 December 2026
 
-With Babylon.js 9.40.0 and Vite 8.4.6 Vite reports a 1,939 kB entry script, 489 kB gzipped. It stays
-below the 1,950 kB warning threshold, which is unchanged.
+With Babylon.js 9.40.0 and Vite 8.4.6 Vite reports a 1,939 kB entry script, 489 kB gzipped. Importing
+Babylon's thin-instance module, which the scenery had been missing, brings it to 1,953 kB, 492 kB
+gzipped. The chunk warning threshold moves to 1,960 kB so it still sits just above the measured size.
 
 ## Startup JavaScript — 11 December 2026
 
 Babylon.js 9.39.0 grows the entry script from 1,882 kB (9.38.1) to 1,934 kB, 488 kB gzipped as
 reported by Vite, with the game code unchanged. The chunk warning threshold moves to 1,950 kB so it
 still sits just above the measured entry size.
-
-Importing Babylon's thin-instance module, which the scenery had been missing, brings the entry script
-to 1,948 kB, 491 kB gzipped.
 
 ## Startup JavaScript — 27 November 2026
 

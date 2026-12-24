@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.28] — 2026-12-24
+
+- Raise the chunk size warning to 1,960 kB: the Babylon.js module behind the restored trees and
+  props brings the entry script to 1,953 kB.
+
 ## [1.84.27] — 2026-12-24
 
 - Show only the game’s real phases in the turn-state diagram.

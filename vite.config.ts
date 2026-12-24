@@ -7,9 +7,9 @@ export default defineConfig({
   base: './',
   build: {
     target: 'es2022',
-    // Vite 8.4 folds previously preloaded modules into one entry chunk, 1,939 kB with Babylon.js 9.40.
+    // Vite 8.4 folds previously preloaded modules into one entry chunk, 1,953 kB with Babylon.js 9.40.
     // Keep the warning close enough to catch large regressions. See docs/PERFORMANCE.md.
-    chunkSizeWarningLimit: 1950,
+    chunkSizeWarningLimit: 1960,
   },
   test: {
     include: ['tests/**/*.test.ts'],
