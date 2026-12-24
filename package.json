@@ -1,6 +1,6 @@
 {
   "name": "allium-assault",
-  "version": "1.84.17",
+  "version": "1.84.18",
   "description": "Turn-based 3D artillery game with garlic buddies, in the spirit of Worms Armageddon. Runs in the browser.",
   "private": true,
   "type": "module",
@@ -39,6 +39,7 @@
     "@vitest/coverage-v8": "5.1.2",
     "eslint": "10.17.0",
     "globals": "17.15.1",
+    "happy-dom": "21.0.4",
     "markdownlint-cli2": "0.25.0",
     "prettier": "3.10.3",
     "stylelint": "18.3.0",

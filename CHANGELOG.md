@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.18] — 2026-12-24
+
+- Unit test the menus, HUD, map preview and stored settings on happy-dom.
+
 ## [1.84.17] — 2026-12-24
 
 - Scatter background trees, grass and other ground props over the scenery again. The Babylon.js

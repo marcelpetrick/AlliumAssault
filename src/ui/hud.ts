@@ -243,11 +243,9 @@ export class Hud {
       bar.classList.toggle('out', hp <= 0);
     });
     // Which side the strike plane comes in from, shown while the player is still picking a target.
-    const approach = this.el.querySelector<HTMLElement>('.approach');
-    if (approach) {
-      approach.hidden = !g.choosingApproach;
-      query(approach, '.approach-arrow').textContent = g.strikeDir > 0 ? t('hud.fromLeft') : t('hud.fromRight');
-    }
+    const approach = query(this.el, '.approach');
+    approach.hidden = !g.choosingApproach;
+    query(approach, '.approach-arrow').textContent = g.strikeDir > 0 ? t('hud.fromLeft') : t('hud.fromRight');
 
     const def = WEAPONS[g.weapon];
     const ammo = team?.ammo[g.weapon] ?? 0;
