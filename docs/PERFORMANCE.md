@@ -150,7 +150,7 @@ with DevTools against `npm run dev` instead, using the snippet above.
 - **Fixed-step simulation** decoupled from the frame rate, with a cap on catch-up steps, so a slow
   frame cannot cascade.
 - **Frame-rate cap and render scaling**: the canvas never draws more pixels than
-  `MAX_RENDER_PIXELS` for the chosen quality, and the menu renders at a lower rate than a match.
+  `MAX_RENDER_PIXELS` for the chosen quality, and a paused match renders at a lower rate.
 - **Dirty-chunk terrain**: only the 32×32-cell chunks a blast touched are re-contoured, not the map.
 - **`isPickable = false`** on everything that is not a click target, so picking a strike point does
   not walk the whole scene.
@@ -164,7 +164,7 @@ with DevTools against `npm run dev` instead, using the snippet above.
 
 - **Splitting the heavy Babylon features into lazily loaded chunks** (shadows, the rendering
   pipeline, the glow layer) would shave a little more off the first load, but after the deep-import
-  change the entry chunk is 374 kB gzipped and the split would buy tens of kilobytes at the cost of
+  change the entry chunk was 374 kB gzipped and the split would buy tens of kilobytes at the cost of
   a loading path with two states. Not worth it yet.
 - **Caching the weapon-bar DOM nodes** instead of querying them each frame: the query follows the 26 selectable weapon slots
   once per frame, far below anything measurable next to a WebGL draw.

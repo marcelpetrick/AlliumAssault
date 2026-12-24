@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.25] — 2026-12-24
+
+- Correct retreat time, gravity settings, mystery box odds, controls, sounds and the repository
+  layout in the documentation.
+
 ## [1.84.24] — 2026-12-24
 
 - Redraw the C4 and turn-state diagrams so that they are readable and match the turn rules.

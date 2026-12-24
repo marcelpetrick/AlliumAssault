@@ -24,13 +24,13 @@ are a design study. The core and Chrome suites cover representative outcomes.
 | Modes        | Local hot-seat and human-vs-AI, freely mixed                                            |
 | Teams        | 2–4 teams, 1–4 buddies each                                                             |
 | Turn         | 45 s (configurable), rotating team order, rotating buddy within a team                  |
-| Retreat      | 5 s after an attack; movement only                                                      |
+| Retreat      | 3 s after an attack; movement only                                                      |
 | Settling     | Turn ends only after all bodies and projectiles came to rest                            |
 | Health       | 100 HP; ≤ 0 HP → death explosion at end of turn, leaving a tombstone (not when drowned) |
 | Hazards      | Water at the bottom = instant death; fall damage above a speed threshold                |
 | Wind         | New random wind each turn, shown in HUD; affects projectiles per weapon                 |
 | Victory      | Last team or enabled faction with living buddies wins; draw if none survive             |
-| Gravity      | Moon, Normal or Heavy: scales the pull on everything that falls                         |
+| Gravity      | Moon, Normal, Heavy or Superheavy: scales the pull on everything that falls             |
 | Crates       | Optional health, weapon and mystery crates: Off / Normal / Lots / Cratyness (see below) |
 | Language     | English, German, Croatian (Split dialect) or Mandarin; the browser's own by default     |
 | Arsenal      | All weapons, special weapons from crates only, or infinite supplies                     |
@@ -108,13 +108,13 @@ once, and a mine falls when the ground beneath it is blasted away.
 From the second turn on crates teleport onto free land at a turn start: Normal and Lots roll for a
 single crate, Cratyness brings two every turn. At most four crates lie about per crate a turn
 brings, so four normally and eight under Cratyness. Health crates heal the collecting buddy by 25 HP; weapon crates add one
-more of a special weapon to its team. Crates explode when caught in a blast. A sheep or Super Sheep
+more of a special weapon to its team. Crates explode when caught in a blast. A sheep or flying sheep
 sweeping over a crate collects it for the buddy that launched it — touching a crate never detonates
 the sheep, and a launcher that is dead or already out of health collects nothing.
 
 ## Controls
 
-Keyboard and mouse controls:
+Keyboard and mouse controls (W A S D work as the arrow keys do while held):
 
 | Key                                   | Action                                                                      |
 | ------------------------------------- | --------------------------------------------------------------------------- |

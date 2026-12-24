@@ -36,7 +36,8 @@ Three of those are the hard ones: **aim**, **charge**, and **a spot on the map**
 a button.
 
 Two facts decide the whole design. First, **a fingertip is about 9 mm**, so every target wants
-44 CSS px and a little air around it — the current 38 px weapon slots are already below that.
+44 CSS px and a little air around it — the current 44 × 50 px weapon slots only just meet that, 3 px
+apart.
 Second, **a finger hides what it touches**, so nothing a player must watch may sit under a thumb:
 the buddy, the aim line and the power bar have to stay in the clear.
 

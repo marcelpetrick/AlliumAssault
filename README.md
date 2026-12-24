@@ -86,7 +86,7 @@ the pixel density is halved.
 - **Destructible terrain** — every explosion carves a round, scorched crater and throws tumbling
   lumps of earth out of it; props on the ground
   get blown away.
-- **Worms-style rules** — 2–4 teams of 1–4 buddies, rotating turns, turn timer, 5 s retreat,
+- **Worms-style rules** — 2–4 teams of 1–4 buddies, rotating turns, turn timer, 3 s retreat,
   wind, knockback, fall damage, drowning, death explosions, last team standing wins.
 - **Rope** — shoot a hook into rock, then hang, reel up and down, swing, let go with your momentum
   and hook on again in mid-air. It bends around corners it has to pass and lets go if the rock it
@@ -98,7 +98,7 @@ the pixel density is halved.
   25 HP, weapon crates add one more of a special weapon. Off / Normal / Lots / Cratyness (two fresh
   crates every single turn, up to eight on the map) in the setup. A hopping
   sheep or flying sheep collects crates for its launcher without detonating.
-- **Mystery boxes** — one crate in four is a clown box with a question mark on its side. What is
+- **Mystery boxes** — about one crate in seven is a clown box with a question mark on its side. What is
   in it is rolled when somebody opens it, not when it drops: usually health or a special weapon,
   and one time in four a live mine, armed on the spot under whoever was greedy.
 - **Arsenal setting** — normal starting stock, special weapons found in crates, or infinite
@@ -120,7 +120,7 @@ the pixel density is halved.
   to attack. Rope routes are checked through completed traversals; retreats account for hazards.
 - **Five sceneries** — Garlic Meadow, Golden Sunset, Moonlit Grove, Candy Shop (lollipop trees,
   gumdrops, strawberry-milk sea) and Frosty Peaks (snowy pines, ice); seeded maps you can share.
-- **Gravity** — Moon, Normal (the usual world) or Heavy, chosen in the setup screen: lighter
+- **Gravity** — Moon, Normal (the usual world), Heavy or Superheavy, chosen in the setup screen: lighter
   gravity means floaty jumps, long throws and gentle landings, heavier gravity the opposite. The
   HUD shows the pull whenever it is not the ordinary one.
 - **Map preview** — the setup screen draws the island the current seed produces, in the colours of
@@ -140,10 +140,10 @@ the pixel density is halved.
 
 | Key                                 | Action                                                                                            |
 | ----------------------------------- | ------------------------------------------------------------------------------------------------- |
-| ← →                                 | Walk                                                                                              |
+| ← → (or A D)                        | Walk                                                                                              |
 | Enter                               | Jump forward                                                                                      |
 | Backspace                           | Back-flip (high jump)                                                                             |
-| ↑ ↓                                 | Aim                                                                                               |
+| ↑ ↓ (or W S)                        | Aim; W A S D also work wherever the arrow keys are held (rope, flying sheep, jetpack)             |
 | Space                               | Hold to charge, release to fire (punch and shotgun fire instantly); sheep: release, then detonate |
 | 1–9, 0, Shift+1–0, T/K/V/F/J/H, Tab | Choose weapon (or click it in the weapon bar)                                                     |
 | Mouse wheel / drag                  | Zoom / pan camera; the wheel tilts a platform while one is being placed                           |
@@ -198,6 +198,7 @@ Normal stock gives each team one Homing Rocket; a weapon crate adds one more.
 src/
 ├── core/     Pure TypeScript game rules — no Babylon, no DOM, fully unit-tested
 │   ├── terrain.ts   density field, seeded generation, craters, spawn finding
+│   ├── paintedTerrain.ts  brush-painted maps turned into the same field
 │   ├── contour.ts   marching squares (fill triangles + oriented edges)
 │   ├── physics.ts   circle bodies vs. field, swept projectiles
 │   ├── weapons.ts   weapon table (26 weapons by kind), arsenal flags, hotkey mapping
@@ -207,6 +208,8 @@ src/
 │   ├── strike.ts    air strike, napalm and concrete mule drop planning
 │   ├── fire.ts      napalm flames on the ground · crates.ts seeded crate contents and spots
 │   ├── mines.ts     proximity mines: arming delay, line of sight, trigger fuse
+│   ├── stats.ts     match statistics and the honours board
+│   ├── rng.ts · math.ts · constants.ts · assert.ts   seeded streams, helpers, tuning, invariants
 │   ├── rope.ts      rope: swept hook, length constraint, corner wrapping, swing
 │   ├── jetpack.ts   accelerated flight and controlled descent · homing.ts direct guidance
 │   ├── aiNavigation.ts  shared walking/jump/rope route simulation and control
@@ -216,7 +219,7 @@ src/
 ├── audio.ts  Web Audio synthesizer
 └── app.ts    engine, fixed 60 Hz loop, input, wiring
 bench/        Simulation-step and individual AI-decision profiles (docs/PERFORMANCE.md)
-scripts/      SPDX check and fixer, README media capture, README history chart
+scripts/      SPDX check and fixer, badge endpoint files, media capture, history chart
 ```
 
 Terrain is a scalar field sampled every 0.25 units: positive values are rock and approximate the
@@ -247,7 +250,8 @@ The page exposes `window.__allium` (`state()`, `startMatch()`, `fastForward()`, 
 `project()`) for automated tests.
 
 CI runs on pushes to `master` and on pull requests. It runs the verification gate, checks REUSE
-compliance and lints the workflows with actionlint.
+compliance and lints the workflows with actionlint. The Pages workflow publishes the line coverage,
+branch coverage and mutation score shown in the badges above, so they describe the last release.
 
 ```bash
 npm run lint:spdx    # every file has SPDX headers or a REUSE.toml annotation
@@ -285,9 +289,8 @@ history chart have separate scripted capture commands; all use the current produ
 
 ## History
 
-See [`CHANGELOG.md`](CHANGELOG.md) for the release history. The chart includes the recorded
-repository history through gameplay release v1.83.1; its endpoint is the committed revision used
-for this media refresh.
+See [`CHANGELOG.md`](CHANGELOG.md) for the release history. The chart covers the recorded
+repository history up to its last redraw on 11 December 2026.
 
 ![Lines of code per area and core test coverage across the project's commits](docs/screenshots/history.png)
 
