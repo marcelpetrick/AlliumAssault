@@ -43,8 +43,8 @@ Ten seconds each, 60 fps, H.264 without audio. The repository history is played 
 the finished tree. Needs `gource` and `ffmpeg` (the names clip also Python with Pillow), but no display:
 
 ```bash
-linkedin/render-gource.sh          # all six
-linkedin/render-gource.sh garlic   # one look
+docs/linkedin/render-gource.sh          # all six
+docs/linkedin/render-gource.sh garlic   # one look
 ```
 
 ## Re-record
@@ -52,9 +52,9 @@ linkedin/render-gource.sh garlic   # one look
 ```bash
 npm run build
 npm run preview
-node linkedin/capture-clip.mjs http://localhost:4173
-node linkedin/capture-clip-b.mjs http://localhost:4173
-node linkedin/capture-clip-c.mjs http://localhost:4173
+node docs/linkedin/capture-clip.mjs http://localhost:4173
+node docs/linkedin/capture-clip-b.mjs http://localhost:4173
+node docs/linkedin/capture-clip-c.mjs http://localhost:4173
 ```
 
 Set `ALLIUM_CAPTURE_HEADED=1` to use a headed GPU-backed Chrome session; prefix with `xvfb-run -a`

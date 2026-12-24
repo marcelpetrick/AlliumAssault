@@ -17,6 +17,7 @@ the repository root are the ones a visitor and a tool expect there: [`README.md`
 | [`review.md`](review.md)                             | The latest code and architecture review, with how each finding was resolved                   |
 | [`PLAN.md`](PLAN.md)                                 | Current implementation plan and the media/documentation refresh checklist                     |
 | [`touchdisplay-support.md`](touchdisplay-support.md) | A design study for playing the whole game on a touchscreen                                    |
+| [`linkedin/`](linkedin/README.md)                    | Social clips, the scripts that record them and post drafts                                    |
 | [`archive/`](archive/)                               | Finished plans and the original research session                                              |
 
 Contributing and security policy live in [`.github/`](../.github/), which is where GitHub looks for

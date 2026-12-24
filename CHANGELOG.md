@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.26] — 2026-12-24
+
+- Correct the social clip commands, index the media kit and update the deployment diagram.
+
 ## [1.84.25] — 2026-12-24
 
 - Correct retreat time, gravity settings, mystery box odds, controls, sounds and the repository

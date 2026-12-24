@@ -12,6 +12,7 @@ Status: ☐ open · ☑ done
 
 | #    | Task                                                                                                            | Status | Version        |
 | ---- | --------------------------------------------------------------------------------------------------------------- | ------ | -------------- |
+| T201 | Fix the social clip commands and index the media kit                                                            | ☑      | 1.84.26        |
 | T200 | Bring rules, controls and sounds in the docs in line with the code                                              | ☑      | 1.84.25        |
 | T199 | Make the architecture diagrams readable                                                                         | ☑      | 1.84.24        |
 | T198 | Record when the scenery disappeared in the review                                                               | ☑      | 1.84.23        |

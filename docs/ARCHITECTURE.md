@@ -390,7 +390,7 @@ The bot remembers failed crate routes for that turn rather than repeatedly launc
 flowchart LR
   dev["Developer"] -- "push master / pull request" --> ci["CI workflow<br/>linters, typecheck, Vitest, build,<br/>Playwright in Google Chrome,<br/>REUSE check, actionlint"]
   dev -- "push tag vX.Y.Z" --> rel["Release workflow<br/>lint, typecheck, coverage, build,<br/>Playwright, tag = package.json,<br/>zip + SHA-256, notes from CHANGELOG"]
-  dev -- "push tag vX.Y.Z" --> pages["Pages workflow<br/>lint, typecheck, coverage, build,<br/>Playwright, then deploy dist/"]
+  dev -- "push tag vX.Y.Z" --> pages["Pages workflow<br/>mutation score, lint, typecheck,<br/>coverage, build, Playwright,<br/>badge files, then deploy dist/"]
   pages --> site[("GitHub Pages<br/>marcelpetrick.github.io/AlliumAssault")]
   rel --> release[("GitHub Release")]
   release --> host["Any static web server"]
