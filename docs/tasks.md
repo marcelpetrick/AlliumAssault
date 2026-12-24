@@ -12,6 +12,7 @@ Status: ☐ open · ☑ done
 
 | #    | Task                                                                                                            | Status | Version        |
 | ---- | --------------------------------------------------------------------------------------------------------------- | ------ | -------------- |
+| T206 | Keep the history chart on core coverage and let slow captures finish                                            | ☑      | 1.84.31        |
 | T205 | Separate the turn diagram labels and describe the published badges                                              | ☑      | 1.84.30        |
 | T204 | Make the self-destruct browser test independent of render speed                                                 | ☑      | 1.84.29        |
 | T203 | Keep the chunk size warning just above the restored scenery build                                               | ☑      | 1.84.28        |

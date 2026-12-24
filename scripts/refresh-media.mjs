@@ -83,8 +83,15 @@ try {
   if (coreMatchesHead) {
     const sha = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
     const cache = JSON.parse(readFileSync('docs/history-coverage.json', 'utf8'));
-    const total = JSON.parse(readFileSync('coverage/coverage-summary.json', 'utf8')).total;
-    cache[sha] = Object.fromEntries(['statements', 'branches', 'functions', 'lines'].map((k) => [k, total[k].pct]));
+    // The report covers all of src/, while the chart follows the rules core, so only its files count.
+    const core = Object.entries(JSON.parse(readFileSync('coverage/coverage-summary.json', 'utf8')))
+      .filter(([file]) => /[\\/]src[\\/]core[\\/]/.test(file))
+      .map(([, metrics]) => metrics);
+    const percent = (k) => {
+      const count = (field) => core.reduce((n, metrics) => n + metrics[k][field], 0);
+      return Math.floor((count('covered') / count('total')) * 10_000) / 100;
+    };
+    cache[sha] = Object.fromEntries(['statements', 'branches', 'functions', 'lines'].map((k) => [k, percent(k)]));
     writeFileSync('docs/history-coverage.json', `${JSON.stringify(cache, null, 2)}\n`);
   } else {
     console.log('Core differs from HEAD: historical coverage cache left unchanged.');

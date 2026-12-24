@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.31] — 2026-12-25
+
+- Record the rules core’s share of coverage in the README history chart now that coverage spans all
+  of `src/`, and give README screenshots enough time on a busy machine.
+
 ## [1.84.30] — 2026-12-24
 
 - Shorten two turn-state labels that were printed over each other, and state exactly which badges the

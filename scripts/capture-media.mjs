@@ -23,7 +23,7 @@ const { page } = capture;
 const shoot = async (name) => {
   if (only.length && !only.includes(name)) return;
   capture.check();
-  await page.screenshot({ path: `${out}/${name}.jpg`, type: 'jpeg', quality: 88 });
+  await page.screenshot({ path: `${out}/${name}.jpg`, type: 'jpeg', quality: 88, timeout: 180_000 });
   console.log(`${name}.jpg`);
 };
 try {
