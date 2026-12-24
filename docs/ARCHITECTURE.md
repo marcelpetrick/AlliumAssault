@@ -2,7 +2,8 @@
 
 This document describes the architecture of Allium Assault using the [C4 model](https://c4model.com/):
 system context, containers, components, and the dynamic flows that matter most. Diagrams are
-[Mermaid](https://mermaid.js.org/) and render directly on GitHub.
+[Mermaid](https://mermaid.js.org/) and render directly on GitHub. The C4 levels are drawn as
+flowcharts with C4 labels, because Mermaid's C4 layout prints relation labels on top of the boxes.
 
 ## 1. Goals and constraints
 
@@ -18,23 +19,27 @@ system context, containers, components, and the dynamic flows that matter most. 
 ## 2. Level 1 — System context
 
 ```mermaid
-C4Context
-  title System context — Allium Assault
+---
+title: System context — Allium Assault
+---
+flowchart TB
+  player(["<b>Player</b><br/>[Person]<br/>Plays hot-seat or against the AI<br/>with keyboard and mouse"]):::person
+  dev(["<b>Developer</b><br/>[Person]<br/>Changes code, pushes<br/>commits and release tags"]):::person
+  github["<b>GitHub</b><br/>[External system]<br/>Repository, Actions CI,<br/>Releases, Pages hosting"]:::external
+  host["<b>Static web host</b><br/>[External system]<br/>Any HTTP file server serving<br/>the build or unzipped release"]:::external
+  game["<b>Allium Assault</b><br/>[Software system]<br/>Static browser game:<br/>TypeScript, Babylon.js, Web Audio"]:::system
+  fonts["<b>Google Fonts</b><br/>[External system]<br/>Optional Fredoka web font;<br/>system fonts are the fallback"]:::external
 
-  Person(player, "Player", "Plays hot-seat or against the AI with keyboard and mouse")
-  Person(dev, "Developer", "Changes code, pushes commits and release tags")
-
-  System(game, "Allium Assault", "Static browser game: TypeScript, Babylon.js, Web Audio")
-
-  System_Ext(host, "Static web host", "Any HTTP file server serving the build or unzipped release")
-  System_Ext(fonts, "Google Fonts", "Optional Fredoka web font; system fonts are the fallback")
-  System_Ext(github, "GitHub", "Repository, Actions CI, Releases, Pages hosting")
-
-  Rel(player, game, "Plays in", "Modern browser, WebGL2; its language picks the interface's")
-  Rel(host, game, "Serves static files", "HTTP")
-  Rel(game, fonts, "Loads font stylesheet", "HTTPS")
-  Rel(dev, github, "Pushes commits and release tags vX.Y.Z")
-  Rel(github, host, "Provides zipped web build", "Release asset")
+  dev -- "pushes commits and<br/>release tags vX.Y.Z" --> github
+  github -- "zipped web build<br/>(release asset)" --> host
+  host -- "serves static files<br/>(HTTP)" --> game
+  player -- "plays in a modern<br/>WebGL2 browser" --> game
+  game -- "loads font stylesheet<br/>(HTTPS)" --> fonts
+  classDef person fill:#08427b,stroke:#052e56,color:#fff
+  classDef system fill:#1168bd,stroke:#0b4884,color:#fff
+  classDef external fill:#6b6b6b,stroke:#4d4d4d,color:#fff
+  classDef container fill:#2f6fb0,stroke:#1f4f80,color:#fff
+  classDef component fill:#85bbf0,stroke:#5d82a8,color:#000
 ```
 
 There is no server-side component: once the files are delivered, the game runs entirely in the
@@ -43,41 +48,47 @@ player's browser tab.
 ## 3. Level 2 — Containers
 
 ```mermaid
-C4Container
-  title Containers — inside the browser tab
+---
+title: Containers — inside the browser tab
+---
+flowchart TB
+  player(["<b>Player</b><br/>[Person]"]):::person
 
-  Person(player, "Player")
+  subgraph tab["Allium Assault (browser tab)"]
+    ui["<b>UI overlay</b><br/>[HTML, CSS, TypeScript]<br/>Menus, setup, HUD, help, statistics,<br/>four languages, settings<br/>src/ui"]:::container
+    app["<b>App shell</b><br/>[TypeScript]<br/>Engine lifetime, fixed 60 Hz loop,<br/>input, event routing<br/>src/app.ts"]:::container
+    core["<b>Game core</b><br/>[Pure TypeScript]<br/>Rules, terrain, physics, weapons,<br/>AI, match statistics<br/>src/core"]:::container
+    render["<b>3D renderer</b><br/>[Babylon.js]<br/>Scene, meshes, effects, camera<br/>src/render"]:::container
+    audio["<b>Sound synthesizer</b><br/>[Web Audio API]<br/>Generated sound effects<br/>src/audio.ts"]:::container
+  end
 
-  System_Boundary(tab, "Allium Assault (browser tab)") {
-    Container(ui, "UI overlay", "HTML, CSS, TypeScript", "Title, match setup, HUD, pause, help, about, victory, statistics; four languages and persisted settings — src/ui")
-    Container(app, "App shell", "TypeScript", "Engine lifetime, fixed 60 Hz loop, input, event routing — src/app.ts")
-    Container(core, "Game core", "Pure TypeScript", "Rules, terrain, physics, weapons, AI, match statistics — src/core")
-    Container(render, "3D renderer", "Babylon.js 9", "Scene, meshes, effects, camera — src/render")
-    Container(audio, "Sound synthesizer", "Web Audio API", "Generated sound effects — src/audio.ts")
-  }
+  gpu["<b>WebGL2</b><br/>[External system]<br/>GPU via the browser"]:::external
+  webaudio["<b>Web Audio</b><br/>[External system]<br/>Browser audio output"]:::external
 
-  System_Ext(gpu, "WebGL2", "GPU via the browser")
-  System_Ext(webaudio, "Web Audio", "Browser audio output")
-
-  Rel(player, ui, "Clicks menus and weapon slots")
-  Rel(player, app, "Keyboard, mouse wheel, drag")
-  Rel(app, core, "Commands, step(1/60)")
-  Rel(core, app, "GameEvent[] via drainEvents()")
-  Rel(app, render, "handleEvents, update, render")
-  Rel(app, ui, "handleEvents, update, menu actions")
-  Rel(app, audio, "play(sfx)")
-  Rel(render, core, "Reads match state")
-  Rel(render, gpu, "Draws frames")
-  Rel(audio, webaudio, "Oscillators and filtered noise")
+  player -- "clicks menus and<br/>weapon slots" --> ui
+  player -- "keyboard,<br/>wheel, drag" --> app
+  app -- "handleEvents, update,<br/>menu actions" --> ui
+  app -- "commands, step(1/60),<br/>drainEvents()" --> core
+  core -. "GameEvent[]" .-> app
+  app -- "handleEvents,<br/>update, render" --> render
+  app -- "play(sfx)" --> audio
+  render -- "reads match state" --> core
+  render -- "draws frames" --> gpu
+  audio -- "oscillators and<br/>filtered noise" ---> webaudio
+  classDef person fill:#08427b,stroke:#052e56,color:#fff
+  classDef system fill:#1168bd,stroke:#0b4884,color:#fff
+  classDef external fill:#6b6b6b,stroke:#4d4d4d,color:#fff
+  classDef container fill:#2f6fb0,stroke:#1f4f80,color:#fff
+  classDef component fill:#85bbf0,stroke:#5d82a8,color:#000
 ```
 
-| Container   | Path                        | May import                                                                    |
-| ----------- | --------------------------- | ----------------------------------------------------------------------------- |
-| Game core   | `src/core/`                 | only other core modules and `simplex-noise` — **no Babylon, no DOM**          |
-| 3D renderer | `src/render/`               | core (read-only), Babylon.js — always per module, never the package root      |
-| UI overlay  | `src/ui/`                   | core types, `render/themes` and `render/quality` (both Babylon-free), the DOM |
-| App shell   | `src/app.ts`, `src/main.ts` | everything                                                                    |
-| Sound       | `src/audio.ts`              | Web Audio only                                                                |
+| Container   | Path                        | May import                                                                   |
+| ----------- | --------------------------- | ---------------------------------------------------------------------------- |
+| Game core   | `src/core/`                 | only other core modules and `simplex-noise` — **no Babylon, no DOM**         |
+| 3D renderer | `src/render/`               | core (read-only), Babylon.js — always per module, never the package root     |
+| UI overlay  | `src/ui/`                   | core, `render/themes` and `render/quality` (Babylon-free), `World` as a type |
+| App shell   | `src/app.ts`, `src/main.ts` | everything                                                                   |
+| Sound       | `src/audio.ts`              | Web Audio only                                                               |
 
 Two import rules are checked rather than trusted. `tests/imports.test.ts` fails on
 `from '@babylonjs/core'` anywhere in `src`, because the package root is a barrel that re-exports the
@@ -92,39 +103,45 @@ scattering trees and ground props does nothing.
 ### 4.1 Game core
 
 ```mermaid
-C4Component
-  title Components — game core (src/core)
+---
+title: Components — game core (src/core)
+---
+flowchart LR
+  subgraph core["Game core"]
+    ai["<b>AiDriver and planAttack</b><br/>ai.ts<br/>Samples trajectories, scores blasts,<br/>drives Game commands"]:::component
+    game["<b>Game</b><br/>game.ts<br/>Match state machine, commands,<br/>weapon execution, damage, events"]:::component
+    navigation["<b>AI navigation</b><br/>aiNavigation.ts<br/>Copied-body walking and jumps,<br/>safe routes, rope simulations"]:::component
+    match["<b>Match vocabulary</b><br/>match.ts<br/>Config, buddies, teams, phases,<br/>turn actions, events, constants"]:::component
+    stats["<b>MatchStats</b><br/>stats.ts<br/>Damage by culprit, own goals, shots,<br/>crates, kills, honours board"]:::component
+    actors["<b>Weapon actors</b><br/>sheep, flyer, strike, fire,<br/>rope, jetpack, homing<br/>Movement and guidance per weapon"]:::component
+    crates["<b>Crates and mines</b><br/>crates.ts, mines.ts<br/>Seeded supplies and mystery boxes;<br/>mine arming, proximity, fuse"]:::component
+    weapons["<b>Weapon table</b><br/>weapons.ts<br/>Twenty-six weapons by kind,<br/>arsenal flags, hotkeys"]:::component
+    physics["<b>Physics</b><br/>physics.ts<br/>stepBody for buddies,<br/>stepProjectile for shells"]:::component
+    terrain["<b>Terrain</b><br/>terrain.ts, paintedTerrain.ts<br/>Density field, generation, painted maps,<br/>carving, water, gravity, platforms"]:::component
+    contour["<b>contourRegion</b><br/>contour.ts<br/>Marching squares"]:::component
+    support["<b>Support</b><br/>rng, math, constants, assert<br/>Seeded streams, helpers, invariants"]:::component
+  end
 
-  Container_Boundary(core, "Game core") {
-    Component(game, "Game", "game.ts", "Match state machine, commands, weapon execution, damage, events")
-    Component(match, "Match vocabulary", "match.ts", "Config, buddies, teams, projectiles, phases, turn actions, events and tuning constants; re-exported by game.ts")
-    Component(ai, "AiDriver and planAttack", "ai.ts", "Samples trajectories, scores blasts, drives Game commands")
-    Component(navigation, "AI navigation", "aiNavigation.ts", "Copied-body walking and jumps, safe routes, complete rope simulations and shared steering")
-    Component(terrain, "Terrain", "terrain.ts", "Density field, seeded generation, carve, spawn search, dirty chunks; also the arena: water level, gravity scale and placed platforms")
-    Component(contour, "contourRegion", "contour.ts", "Marching squares: fill triangles and oriented edges")
-    Component(physics, "Physics", "physics.ts", "stepBody for buddies, stepProjectile for shells")
-    Component(weapons, "Weapon table", "weapons.ts", "Twenty-six weapons by kind, grouped thematically; fragments, arsenal flags, digit and letter hotkeys")
-    Component(actors, "Weapon actors", "sheep.ts, flyer.ts, strike.ts, fire.ts, rope.ts, jetpack.ts, homing.ts", "Hopping sheep, steerable flyer, strike drop planning, napalm flames that eat into the ground, rope hook and swing, powered flight and rocket guidance")
-    Component(crates, "Crates and mines", "crates.ts, mines.ts", "Health, weapon and mystery crates on seeded free land; mystery contents rolled on opening; mine arming, proximity and fuse")
-    Component(stats, "MatchStats", "stats.ts", "Counts the match as it runs: damage by culprit, own goals, shots and hits, crates, kills; the honours board at the end")
-    Component(support, "rng, math, constants, assert", "rng.ts, math.ts, constants.ts, assert.ts", "Seeded streams, helpers, tuning values, invariants")
-  }
-
-  Rel(game, match, "Is the state machine over")
-  Rel(game, stats, "fired, damaged, collected, died; summary() at the end")
-  Rel(game, terrain, "Generates, carves, queries")
-  Rel(game, physics, "Steps bodies and projectiles")
-  Rel(game, weapons, "Reads definitions")
-  Rel(game, actors, "Steps sheep, flyers and the rope, plans strikes")
-  Rel(game, crates, "Rolls crates at turn starts, steps mines every frame")
-  Rel(game, ai, "update() during AI turns")
-  Rel(ai, game, "selectWeapon, face, pressFire, releaseFire")
-  Rel(ai, physics, "Simulates candidate shots")
-  Rel(ai, navigation, "Checks supply routes, repositioning and retreat")
-  Rel(navigation, terrain, "Checks real collision, water, fire and mines")
-  Rel(stats, weapons, "Names the weapon of the match")
-  Rel(physics, terrain, "sample, distance, normal")
-  Rel(terrain, support, "Seeded noise streams")
+  ai -- "selectWeapon, face,<br/>pressFire, releaseFire" --> game
+  game -- "update() during<br/>AI turns" --> ai
+  ai -- "checks routes<br/>and retreat" --> navigation
+  ai -- "simulates shots" --> physics
+  game -- "uses types<br/>and constants" --> match
+  game -- "fired, damaged,<br/>collected, died" --> stats
+  game -- "steps and plans" --> actors
+  game -- "drops crates,<br/>steps mines" --> crates
+  game -- "reads definitions" --> weapons
+  game -- "steps bodies<br/>and projectiles" --> physics
+  game -- "generates, carves" --> terrain
+  navigation -- "collision, water,<br/>fire, mines" --> terrain
+  physics -- "sample, distance,<br/>normal" --> terrain
+  stats -- "names weapons" --> weapons
+  terrain -- "seeded noise" --> support
+  classDef person fill:#08427b,stroke:#052e56,color:#fff
+  classDef system fill:#1168bd,stroke:#0b4884,color:#fff
+  classDef external fill:#6b6b6b,stroke:#4d4d4d,color:#fff
+  classDef container fill:#2f6fb0,stroke:#1f4f80,color:#fff
+  classDef component fill:#85bbf0,stroke:#5d82a8,color:#000
 ```
 
 **Terrain model.** A `Float32Array` of 513 × 257 nodes (world 128 × 64 units, one node every
@@ -165,48 +182,55 @@ whose turn it happened to be.
 ### 4.2 Renderer and UI
 
 ```mermaid
-C4Component
-  title Components — renderer (src/render) and UI (src/ui)
+---
+title: Components — renderer (src/render) and UI (src/ui)
+---
+flowchart LR
+  subgraph ui["UI overlay"]
+    menu["<b>Menu</b><br/>menu.ts, presets.ts, mapPreview.ts<br/>Title, setup, paint editor, help,<br/>about, pause, victory, statistics"]:::component
+    hud["<b>Hud</b><br/>hud.ts<br/>Turn card, timer, wind, gravity,<br/>weapon bar, team bars, name tags"]:::component
+    settings["<b>Settings</b><br/>settings.ts<br/>Versioned browser storage<br/>with migrations"]:::component
+    i18n["<b>Catalogues</b><br/>i18n.ts, i18nWeapons.ts<br/>English, German, Croatian, Mandarin"]:::component
+    dom["<b>dom</b><br/>dom.ts<br/>query() and queryAs()"]:::component
+  end
 
-  Container_Boundary(render, "3D renderer") {
-    Component(world, "World", "world.ts", "Scene, lights, cascaded shadows, post-processing, camera director, event routing")
-    Component(tv, "TerrainView", "terrainView.ts", "Rebuilds dirty 32×32-cell chunks into bevelled slabs")
-    Component(pv, "PlatformView", "platformView.ts", "Placed boards and the placement preview; the terrain owns their collision")
-    Component(env, "Environment", "environment.ts", "Sky and water shaders, hills, thin-instanced pines, lollipops or snowy pines, clouds")
-    Component(deco, "Decorations", "decorations.ts", "Thin-instanced ground props per scenery style: flowers, gumdrops, snowballs")
-    Component(buddy, "BuddyView and BuddyKit", "buddyView.ts", "Lathe garlic models, faces, squash and stretch, weapons")
-    Component(fx, "Effects", "effects.ts", "Particles, shockwave, lights, tracers, projectile models, sheep, plane, crates, tombstones, flames, flying earth, strike reticle and teleport cross; sweeps up one-shot systems")
-    Component(themes, "Themes and textures", "themes.ts, textures.ts", "Palettes and procedural grain and normal maps")
-    Component(quality, "Quality", "quality.ts", "Full or Low, and what each costs — the one render module with no Babylon in it, so the settings can name it")
-  }
+  subgraph render["3D renderer"]
+    world["<b>World</b><br/>world.ts<br/>Scene, lights, shadows,<br/>post-processing, camera, events"]:::component
+    tv["<b>TerrainView</b><br/>terrainView.ts<br/>Rebuilds dirty 32×32-cell chunks"]:::component
+    pv["<b>PlatformView</b><br/>platformView.ts<br/>Placed boards and preview"]:::component
+    env["<b>Environment</b><br/>environment.ts<br/>Sky, water, hills, trees, clouds"]:::component
+    deco["<b>Decorations</b><br/>decorations.ts<br/>Ground props per scenery"]:::component
+    buddy["<b>BuddyView and BuddyKit</b><br/>buddyView.ts<br/>Garlic models, faces, held weapons"]:::component
+    fx["<b>Effects</b><br/>effects.ts<br/>Particles, projectiles, sheep, plane,<br/>crates, tombstones, flames"]:::component
+    themes["<b>Themes and textures</b><br/>themes.ts, textures.ts<br/>Palettes and procedural maps"]:::component
+    quality["<b>Quality</b><br/>quality.ts<br/>Full or Low; no Babylon imports"]:::component
+  end
 
-  Container_Boundary(ui, "UI overlay") {
-    Component(hud, "Hud", "hud.ts", "Turn card, timer, wind, gravity badge, two-row weapon bar, team bars, name tags, floaters")
-    Component(menu, "Menu", "menu.ts, presets.ts, mapPreview.ts", "Title, custom setup (gravity, crates, arsenal, graphics, language, seed with a live map preview), help, about, pause, victory and the statistics screen")
-    Component(settings, "Settings", "settings.ts", "What the browser remembers, under a schema version, with a migration for anything an older build wrote")
-    Component(i18n, "Catalogues", "i18n.ts, i18nWeapons.ts", "English, German, Croatian and Mandarin; English holds every key and is the fallback")
-    Component(dom, "dom", "dom.ts", "query() and queryAs(): element lookup that fails loudly instead of returning null")
-  }
+  core["<b>Game core</b><br/>src/core"]:::container
 
-  Container(core, "Game core", "src/core")
-
-  Rel(world, tv, "update()")
-  Rel(world, env, "update(time, eye)")
-  Rel(world, deco, "clearAround() on explosions")
-  Rel(world, buddy, "update() per buddy")
-  Rel(world, fx, "explosion, splash, tracer, syncProjectiles")
-  Rel(tv, core, "contourRegion, Terrain.sample")
-  Rel(world, themes, "Palette and lighting")
-  Rel(world, quality, "Built for Full or Low, once")
-  Rel(hud, world, "project() world to screen")
-  Rel(hud, core, "Reads phase, timers, ammo, HP")
-  Rel(hud, i18n, "t(), weaponName(), weaponBlurb()")
-  Rel(menu, i18n, "t() for every screen")
-  Rel(menu, settings, "load, save, migrate")
-  Rel(menu, core, "Renders the MatchSummary the app hands it")
-  Rel(settings, quality, "Validates the stored graphics setting")
-  Rel(hud, dom, "Looks its own elements up")
-  Rel(menu, dom, "Looks its own elements up")
+  hud -- "project() world to screen" --> world
+  hud -- "reads phase, timers,<br/>ammo, HP" --> core
+  hud -- "t(), weaponName()" --> i18n
+  hud -- "element lookup" --> dom
+  menu -- "t()" --> i18n
+  menu -- "element lookup" --> dom
+  menu -- "load, save" --> settings
+  menu -- "map preview,<br/>MatchSummary" --> core
+  settings -- "validates graphics<br/>setting" --> quality
+  world -- "update()" --> tv
+  world -- "update, placement" --> pv
+  world -- "update(time, eye)" --> env
+  world -- "clearAround()" --> deco
+  world -- "update() per buddy" --> buddy
+  world -- "explosion, splash,<br/>projectiles" --> fx
+  world -- "palette, lighting" --> themes
+  world -- "Full or Low" --> quality
+  tv -- "contourRegion,<br/>Terrain.sample" --> core
+  classDef person fill:#08427b,stroke:#052e56,color:#fff
+  classDef system fill:#1168bd,stroke:#0b4884,color:#fff
+  classDef external fill:#6b6b6b,stroke:#4d4d4d,color:#fff
+  classDef container fill:#2f6fb0,stroke:#1f4f80,color:#fff
+  classDef component fill:#85bbf0,stroke:#5d82a8,color:#000
 ```
 
 ## 5. Dynamic view — one frame
@@ -243,9 +267,11 @@ test hook swaps the real-time loop for exact frames, which is how the README GIF
 
 ```mermaid
 stateDiagram-v2
+  direction LR
+  state "death blast" as exploding
   [*] --> turnStart: beginTurn()
   turnStart --> aiming: after 1.2 s (+1.3 s for a crate, +1.4 s while the Sudden Death water climbs)
-  aiming --> retreat: last shot of the weapon fired, strike called, self-destruct settles
+  aiming --> retreat: last shot of the weapon fired, mine laid, strike called
   aiming --> guiding: sheep or flying sheep released
   guiding --> retreat: Space, impact, fuse or turn time detonates it
   aiming --> torching: blowtorch lit
@@ -265,10 +291,11 @@ stateDiagram-v2
   aiming --> panicking: self-destruct triggered
   panicking --> settling: three seconds of "Oh no!", then the blast
   aiming --> retreat: platform placed or teleport used
-  aiming --> settling: timer runs out, active buddy hurt or drowned, skipTurn()
+  aiming --> settling: timer runs out, active buddy hurt or drowned, French Attack, skipTurn()
   retreat --> settling: retreat timer ends or active buddy hurt
   settling --> deaths: everything at rest for 0.6 s (15 s cap)
-  deaths --> settling: a buddy at 0 HP explodes
+  deaths --> exploding: a buddy at 0 HP
+  exploding --> settling: death blast and tombstone
   deaths --> turnStart: two or more opposing factions alive
   deaths --> gameOver: one or no opposing faction alive
   gameOver --> [*]

@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.24] — 2026-12-24
+
+- Redraw the C4 and turn-state diagrams so that they are readable and match the turn rules.
+
 ## [1.84.23] — 2026-12-24
 
 - Record in the review when the trees and ground props disappeared.
