@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.20] — 2026-12-24
+
+- Unit test the renderer against the real scene graph on the Babylon.js NullEngine.
+
 ## [1.84.19] — 2026-12-24
 
 - Unit test the sound synthesizer on a recorded Web Audio graph.
