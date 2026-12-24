@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.32] — 2026-12-25
+
+- Recapture the README screenshots and battle GIF with the restored trees and ground props, redraw
+  the history chart and update the media manifest.
+
 ## [1.84.31] — 2026-12-25
 
 - Record the rules core’s share of coverage in the README history chart now that coverage spans all

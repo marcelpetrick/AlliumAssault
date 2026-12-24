@@ -1,10 +1,10 @@
 {
-  "packageVersion": "1.84.9",
-  "recordedAt": "2026-12-11T16:20:30.441Z",
-  "sourceRevision": "1543fcd8bed2620653d83295477ba91f41eca5db",
-  "runtimeSourceSha256": "3f240f8ac3d261c713bdb4d3337980ac5749d8c5e5eacc134afc1f0b6f4e8dc2",
-  "buildEntry": "assets/index-DHM67Iys.js",
-  "buildEntrySha256": "70ac7cd416f982f49a8c002faae70efb1c8bdb9de0e2fd69fde32d98c1dfc56a",
+  "packageVersion": "1.84.32",
+  "recordedAt": "2026-12-24T23:06:30.408Z",
+  "sourceRevision": "3be2635c305e08bfce87ed217edd03e7d1bb0c32",
+  "runtimeSourceSha256": "54b4edb455ec9437d82d160e0b21b4a22987577cf59b165fae1cfa4eb0dc603a",
+  "buildEntry": "assets/index-coA_8ZIi.js",
+  "buildEntrySha256": "4f4bbb114d9733144bb5baa14992e86e615c145d3451793bdbd77a7717c763be",
   "buildStyles": [
     {
       "path": "assets/index-BdTovL07.css",
@@ -202,47 +202,47 @@
     },
     {
       "path": "docs/screenshots/action-1.jpg",
-      "sha256": "bef3c6bbe84660976099fef2ba3456f64b675981fe24e03755a6be8397ae80cf",
-      "bytes": 106163,
+      "sha256": "d814847b7140952a876c1c4a2552398e547ef9b4c79544d412575608565dee0f",
+      "bytes": 119481,
       "width": 1280,
       "height": 720,
       "frames": 1,
       "codec": "mjpeg",
       "durationSeconds": 0.04,
-      "modifiedAt": "2026-10-14T11:48:38.575Z"
+      "modifiedAt": "2026-12-24T22:44:14.164Z"
     },
     {
       "path": "docs/screenshots/action-2.jpg",
-      "sha256": "23f7616a375f0b9ed36aaa60691b0b7d0d6280fce8c74567b95e3b5edf8c4450",
-      "bytes": 104836,
+      "sha256": "b12d3e6ce04e1af423ed98aca73595a5d282d79d24da62dfb751f7aadc7ef21d",
+      "bytes": 117618,
       "width": 1280,
       "height": 720,
       "frames": 1,
       "codec": "mjpeg",
       "durationSeconds": 0.04,
-      "modifiedAt": "2026-10-14T11:48:38.745Z"
+      "modifiedAt": "2026-12-24T22:44:25.910Z"
     },
     {
       "path": "docs/screenshots/battle.gif",
-      "sha256": "14a6150ee61941ee869aa590307fb21e3fcb848472ec59fa39c0a152e55bbfee",
-      "bytes": 1589026,
+      "sha256": "114bff50b1978b1a4706e0aea2523478764ca53538541ba9cc6b9bdf3ab44061",
+      "bytes": 1624664,
       "width": 640,
       "height": 360,
       "frames": 110,
       "codec": "gif",
       "durationSeconds": 9.16,
-      "modifiedAt": "2026-10-14T11:49:21.185Z"
+      "modifiedAt": "2026-12-24T22:59:07.954Z"
     },
     {
       "path": "docs/screenshots/candy-shop.jpg",
-      "sha256": "21d4a786520687428845fcc82733a661a272faf63a11441c2b22604288982fba",
-      "bytes": 97072,
+      "sha256": "2cadfdfa6fbff95bcb5a92709466bdeaa5671126fb4dddf562d2a27f5f3ed392",
+      "bytes": 114539,
       "width": 1280,
       "height": 720,
       "frames": 1,
       "codec": "mjpeg",
       "durationSeconds": 0.04,
-      "modifiedAt": "2026-10-14T11:48:39.955Z"
+      "modifiedAt": "2026-12-24T22:45:08.690Z"
     },
     {
       "path": "docs/screenshots/firefox-high-1280.png",
@@ -279,47 +279,47 @@
     },
     {
       "path": "docs/screenshots/frosty-peaks.jpg",
-      "sha256": "4daafc3f3ef2d0c9304784ed16ff9d1756c9c910391b48f5aa9ea36ffe3a2057",
-      "bytes": 94931,
+      "sha256": "9ceb17ba47000b4fc3e1cec135a148d5deefe51f57a562f25a1734865b50dff0",
+      "bytes": 110744,
       "width": 1280,
       "height": 720,
       "frames": 1,
       "codec": "mjpeg",
       "durationSeconds": 0.04,
-      "modifiedAt": "2026-10-14T11:48:40.839Z"
+      "modifiedAt": "2026-12-24T22:46:01.451Z"
     },
     {
       "path": "docs/screenshots/history.png",
-      "sha256": "9c8e1442450c279f15725b8d079891b23aed13540e8e13d8996b7314636856d4",
-      "bytes": 101193,
+      "sha256": "52424c1573d2b85172da5d358cfec4ee4d88cc2e1860438a62a0837b80d20df2",
+      "bytes": 105103,
       "width": 1041,
       "height": 699,
       "frames": 1,
       "codec": "png",
       "durationSeconds": null,
-      "modifiedAt": "2026-12-11T16:19:08.757Z"
+      "modifiedAt": "2026-12-24T23:04:57.259Z"
     },
     {
       "path": "docs/screenshots/homing.jpg",
-      "sha256": "8ba7a48da2140ff050d972e8c51b02c802070e91aa4e4a1cb375f7db9efcc7dc",
-      "bytes": 102901,
+      "sha256": "6b4694d480955b2a1b310d925966442b3c770f0fbc056fed176452cb7b37eaa8",
+      "bytes": 115871,
       "width": 1280,
       "height": 720,
       "frames": 1,
       "codec": "mjpeg",
       "durationSeconds": 0.04,
-      "modifiedAt": "2026-11-03T21:54:50.959Z"
+      "modifiedAt": "2026-12-24T22:54:13.874Z"
     },
     {
       "path": "docs/screenshots/jetpack.jpg",
-      "sha256": "d543a061c763cee7fad8869c83d110794d0e711eb877be7c6ab9bd3d425c3125",
-      "bytes": 92385,
+      "sha256": "41e77d98bf13dc348efdf6d260464980a68d092f66b05eb4e3526cf4100482ab",
+      "bytes": 104201,
       "width": 1280,
       "height": 720,
       "frames": 1,
       "codec": "mjpeg",
       "durationSeconds": 0.04,
-      "modifiedAt": "2026-11-05T13:37:56.764Z"
+      "modifiedAt": "2026-12-24T22:53:40.367Z"
     },
     {
       "path": "docs/screenshots/landscape-caverns.jpg",
@@ -367,58 +367,58 @@
     },
     {
       "path": "docs/screenshots/napalm.jpg",
-      "sha256": "fbb9c01c69c935cc2ff6a2af9ecae29d2e0c63cb1abc5c41d9403c54959c7bd7",
-      "bytes": 102728,
+      "sha256": "7471a3851f57312df2dceeef1604205c1fb4ac6bf6fb7518c832c460ff9fcc6b",
+      "bytes": 126041,
       "width": 1280,
       "height": 720,
       "frames": 1,
       "codec": "mjpeg",
       "durationSeconds": 0.04,
-      "modifiedAt": "2026-10-14T11:48:42.515Z"
+      "modifiedAt": "2026-12-24T22:47:51.672Z"
     },
     {
       "path": "docs/screenshots/paint.jpg",
-      "sha256": "e8ec16afabef63cee255bc6908e97e5915f408cb6bf58cbef1d013d7a1c098e6",
-      "bytes": 64022,
+      "sha256": "afec259a4defdf2084bc2f242258dc1edb215fbcd342e80bd78baa8404d298ac",
+      "bytes": 66475,
       "width": 1280,
       "height": 720,
       "frames": 1,
       "codec": "mjpeg",
       "durationSeconds": 0.04,
-      "modifiedAt": "2026-11-05T12:43:45.832Z"
+      "modifiedAt": "2026-12-24T22:54:23.033Z"
     },
     {
       "path": "docs/screenshots/setup.jpg",
-      "sha256": "df1f88f547d0b3877f8fabf32170c65087ab4ce189d7c6fe9ad806b8a3f685c0",
-      "bytes": 104128,
+      "sha256": "28c524b2373c68a0e17f1fcfccb44d1ea7a9a26c4c9c30dbcef2d05204a998c8",
+      "bytes": 105673,
       "width": 1280,
       "height": 720,
       "frames": 1,
       "codec": "mjpeg",
       "durationSeconds": 0.04,
-      "modifiedAt": "2026-11-05T12:36:48.565Z"
+      "modifiedAt": "2026-12-24T22:54:20.937Z"
     },
     {
       "path": "docs/screenshots/title.jpg",
-      "sha256": "da3c5800ca1594a36a4a62da6f523c0a6bc96a94db3fd8d8ef894bca14ffc36f",
-      "bytes": 83469,
+      "sha256": "f2e290631c09ce9abefbb2bdd42587513ba541e4117759307b20e95c42afdc01",
+      "bytes": 108742,
       "width": 1280,
       "height": 720,
       "frames": 1,
       "codec": "mjpeg",
       "durationSeconds": 0.04,
-      "modifiedAt": "2026-10-14T11:48:37.343Z"
+      "modifiedAt": "2026-12-24T22:43:28.165Z"
     },
     {
       "path": "docs/screenshots/tombstone.jpg",
-      "sha256": "d23e7286e3abb9dc2ce2c9aed882a753aec6b02491eeccfaabb5b8db89d60ef1",
-      "bytes": 105619,
+      "sha256": "aa1770cbd61f6ddcd3d95c5c8126e1821951d8fbdb1c3cb2b9c1a770a7ecef6b",
+      "bytes": 118644,
       "width": 1280,
       "height": 720,
       "frames": 1,
       "codec": "mjpeg",
       "durationSeconds": 0.04,
-      "modifiedAt": "2026-10-14T11:48:43.657Z"
+      "modifiedAt": "2026-12-24T22:53:08.393Z"
     },
     {
       "path": "docs/weapons/airstrike.gif",

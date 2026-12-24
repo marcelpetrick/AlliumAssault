@@ -214,5 +214,11 @@
     "functions": 93.62,
     "lines": 94.15,
     "statements": 92.75
+  },
+  "3be2635c305e08bfce87ed217edd03e7d1bb0c32": {
+    "statements": 99.85,
+    "branches": 99.15,
+    "functions": 100,
+    "lines": 99.95
   }
 }

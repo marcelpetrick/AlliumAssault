@@ -17,6 +17,9 @@ scripted brush flow in `capture-media.mjs`; the capture asserts the resulting ma
 Version 1.84.1 refreshes the jetpack and Ming vase weapon clips and the jetpack screenshot to
 show the revised descent and porcelain fragments.
 
+Version 1.84.32 refreshes all README screenshots and the battle GIF, which show the restored trees
+and ground props. The weapon and feature GIFs and the social clips are older and still lack them.
+
 ## Feature animations
 
 ### Adaptive landscapes
