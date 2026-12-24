@@ -12,6 +12,7 @@ Status: ☐ open · ☑ done
 
 | #    | Task                                                                                                            | Status | Version        |
 | ---- | --------------------------------------------------------------------------------------------------------------- | ------ | -------------- |
+| T188 | Update Babylon.js to 9.40.0                                                                                     | ☑      | 1.84.13        |
 | T187 | Update the development tooling                                                                                  | ☑      | 1.84.12        |
 | T186 | Fix the lint error that blocked the pending tooling update                                                      | ☑      | 1.84.11        |
 | T185 | Redraw the history chart and refresh media provenance                                                           | ☑      | 1.84.10        |
