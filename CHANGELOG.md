@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.14] — 2026-12-24
+
+- Update the minimatch and re2js overrides and remove the redundant smol-toml override.
+
 ## [1.84.13] — 2026-12-24
 
 - Update Babylon.js from 9.39.0 to 9.40.0 and record the entry script size.

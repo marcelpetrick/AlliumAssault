@@ -12,6 +12,7 @@ Status: ☐ open · ☑ done
 
 | #    | Task                                                                                                            | Status | Version        |
 | ---- | --------------------------------------------------------------------------------------------------------------- | ------ | -------------- |
+| T189 | Refresh the transitive dependency overrides                                                                     | ☑      | 1.84.14        |
 | T188 | Update Babylon.js to 9.40.0                                                                                     | ☑      | 1.84.13        |
 | T187 | Update the development tooling                                                                                  | ☑      | 1.84.12        |
 | T186 | Fix the lint error that blocked the pending tooling update                                                      | ☑      | 1.84.11        |
