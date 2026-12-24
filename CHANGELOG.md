@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.12] — 2026-12-24
+
+- Update Playwright, ESLint, globals, markdownlint-cli2, Prettier, Stylelint, typescript-eslint and
+  Vite to their latest releases. TypeScript stays on 6.0.3, inside typescript-eslint’s range.
+
 ## [1.84.11] — 2026-12-24
 
 - Use an optional chain for the shadow state, as typescript-eslint 8.76 and later require. This was

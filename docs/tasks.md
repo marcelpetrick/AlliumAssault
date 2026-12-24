@@ -12,6 +12,7 @@ Status: ☐ open · ☑ done
 
 | #    | Task                                                                                                            | Status | Version        |
 | ---- | --------------------------------------------------------------------------------------------------------------- | ------ | -------------- |
+| T187 | Update the development tooling                                                                                  | ☑      | 1.84.12        |
 | T186 | Fix the lint error that blocked the pending tooling update                                                      | ☑      | 1.84.11        |
 | T185 | Redraw the history chart and refresh media provenance                                                           | ☑      | 1.84.10        |
 | T184 | README badges for measured core line and branch coverage                                                        | ☑      | 1.84.9         |
