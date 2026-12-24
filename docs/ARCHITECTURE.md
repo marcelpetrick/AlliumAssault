@@ -282,10 +282,10 @@ stateDiagram-v2
   aiming --> spraying: flamethrower opened
   spraying --> retreat: after 3 s of fuel
   aiming --> jetpacking: jetpack launched
-  jetpacking --> aiming: landed safely, may still attack
+  jetpacking --> aiming: landed
   jetpacking --> settling: timeout or damage, descent governor persists until landing
   aiming --> roping: hook fired
-  roping --> aiming: landed again — the rope is a utility, not the turn's shot
+  roping --> aiming: landed
   roping --> settling: turn time runs out mid-swing
   aiming --> panicking: self-destruct triggered
   panicking --> settling: three seconds of "Oh no!", then the blast
@@ -388,7 +388,7 @@ The bot remembers failed crate routes for that turn rather than repeatedly launc
 flowchart LR
   dev["Developer"] -- "push master / pull request" --> ci["CI workflow<br/>linters, typecheck, Vitest, build,<br/>Playwright in Google Chrome,<br/>REUSE check, actionlint"]
   dev -- "push tag vX.Y.Z" --> rel["Release workflow<br/>lint, typecheck, coverage, build,<br/>Playwright, tag = package.json,<br/>zip + SHA-256, notes from CHANGELOG"]
-  dev -- "push tag vX.Y.Z" --> pages["Pages workflow<br/>mutation score, lint, typecheck,<br/>coverage, build, Playwright,<br/>badge files, then deploy dist/"]
+  dev -- "push tag vX.Y.Z" --> pages["Pages workflow<br/>lint, typecheck, coverage,<br/>build, Playwright,<br/>coverage badge files, then deploy dist/"]
   pages --> site[("GitHub Pages<br/>marcelpetrick.github.io/AlliumAssault")]
   rel --> release[("GitHub Release")]
   release --> host["Any static web server"]

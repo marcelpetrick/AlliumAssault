@@ -250,8 +250,8 @@ The page exposes `window.__allium` (`state()`, `startMatch()`, `fastForward()`, 
 `project()`) for automated tests.
 
 CI runs on pushes to `master` and on pull requests. It runs the verification gate, checks REUSE
-compliance and lints the workflows with actionlint. The Pages workflow publishes the line coverage,
-branch coverage and mutation score shown in the badges above, so they describe the last release.
+compliance and lints the workflows with actionlint. The Pages workflow publishes the line and branch
+coverage shown in the badges above, so they describe the last release.
 
 ```bash
 npm run lint:spdx    # every file has SPDX headers or a REUSE.toml annotation

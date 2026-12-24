@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.30] — 2026-12-24
+
+- Shorten two turn-state labels that were printed over each other, and state exactly which badges the
+  Pages workflow publishes.
+
 ## [1.84.29] — 2026-12-24
 
 - Run the self-destruct countdown of the browser test on the game clock, so that a slow renderer no

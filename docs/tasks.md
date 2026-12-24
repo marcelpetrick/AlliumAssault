@@ -12,6 +12,7 @@ Status: ☐ open · ☑ done
 
 | #    | Task                                                                                                            | Status | Version        |
 | ---- | --------------------------------------------------------------------------------------------------------------- | ------ | -------------- |
+| T205 | Separate the turn diagram labels and describe the published badges                                              | ☑      | 1.84.30        |
 | T204 | Make the self-destruct browser test independent of render speed                                                 | ☑      | 1.84.29        |
 | T203 | Keep the chunk size warning just above the restored scenery build                                               | ☑      | 1.84.28        |
 | T202 | Keep the turn-state diagram to real phases                                                                      | ☑      | 1.84.27        |
