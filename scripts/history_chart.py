@@ -136,7 +136,16 @@ def measure_coverage(sha: str) -> dict[str, float] | None:
             # installing per commit would take hours.
             (tree / "node_modules").symlink_to(ROOT / "node_modules")
             run = subprocess.run(
-                ["npx", "vitest", "run", "--coverage", "--coverage.thresholds.100=false", "--reporter=dot"],
+                [
+                    "npx",
+                    "vitest",
+                    "run",
+                    "--coverage",
+                    # Later commits measure all of src/; the chart compares the rules core throughout.
+                    "--coverage.include=src/core/**/*.ts",
+                    "--coverage.thresholds.100=false",
+                    "--reporter=dot",
+                ],
                 cwd=tree,
                 capture_output=True,
                 text=True,
@@ -235,7 +244,8 @@ def draw(history: list[Commit], counts: list[dict[str, int]], coverage: dict[str
         bottom.legend(loc="lower left", fontsize=9, ncol=4, framealpha=0.9)
     else:
         bottom.text(0.5, 0.5, "no coverage measured yet", ha="center", va="center", transform=bottom.transAxes)
-    thresholds = re.findall(r"(?:statements|branches|functions|lines):\s*([0-9.]+)", (ROOT / "vite.config.ts").read_text())
+    core = re.search(r"'src/core/\*\*/\*\.ts':\s*\{([^}]*)\}", (ROOT / "vite.config.ts").read_text())
+    thresholds = re.findall(r"(?:statements|branches|functions|lines):\s*([0-9.]+)", core.group(1) if core else "")
     if len(thresholds) != 4:
         raise ValueError("Expected four core coverage thresholds in vite.config.ts")
     threshold = min(map(float, thresholds))

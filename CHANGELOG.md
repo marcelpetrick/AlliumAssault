@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.22] — 2026-12-24
+
+- Measure coverage over everything in `src/` instead of the rules core alone, and enforce 99% for
+  statements, branches, functions and lines. The rules core keeps its own 99% gate.
+
 ## [1.84.21] — 2026-12-24
 
 - Unit test input, frame pacing, pausing, event sounds and the entry point.

@@ -235,11 +235,11 @@ the security policy are in [`.github/`](.github/).
 ```bash
 npm run lint         # type-aware ESLint, Prettier, Stylelint, markdownlint, SPDX headers
 npm run typecheck    # TypeScript strict
-npm test             # Vitest: terrain, physics, every weapon's rules, crates, mines, the rope, settings, AI
+npm test             # Vitest: the rules, AI and settings; renderer, UI, sound and app without a browser
 npm run profile      # measure the rules core stage by stage (docs/PERFORMANCE.md)
 npm run profile:decisions # measure individual AI attack searches
 npm run e2e          # Playwright in Google Chrome: menus, settings, every weapon, crates, tombstones, sceneries, sounds
-npm run coverage     # Vitest with v8 coverage of the game rules in src/core; HTML report in coverage/
+npm run coverage     # Vitest with v8 coverage of everything in src/; HTML report in coverage/
 npm run verify       # lint, typecheck, coverage, production build and Chrome E2E
 ```
 

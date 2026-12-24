@@ -23,7 +23,7 @@ entirely in the browser as a static site: local hot-seat and human-vs-AI.
 | `src/ui/`                 | HTML/CSS overlay: menus, setup, about, HUD; `settings.ts` persisted settings, `dom.ts` element lookup                                                                                                                                                        |                                                                  |
 | `src/audio.ts`            | Web Audio synthesizer; every sound is generated, no asset files                                                                                                                                                                                              |                                                                  |
 | `src/app.ts`              | Frame loop, input, event dispatch, `window.__allium` test hook                                                                                                                                                                                               |                                                                  |
-| `tests/`                  | Vitest core tests                                                                                                                                                                                                                                            |                                                                  |
+| `tests/`                  | Vitest: the rules core at the top level; `render/` on Babylon's NullEngine, `ui/` and `app/` on happy-dom; fakes for canvas, Web Audio and the engine in `support/`                                                                                          |                                                                  |
 | `bench/`                  | `core.bench.ts`, the stage-by-stage measurement behind `npm run profile`                                                                                                                                                                                     | Numbers and method live in `docs/PERFORMANCE.md`                 |
 | `e2e/`                    | Playwright tests in Google Chrome: `game.spec.ts` (flows, settings, about), `weapons.spec.ts` (one test per weapon), `features.spec.ts` (crates, tombstones, sceneries, sounds, HUD), helpers in `support.ts`                                                | Every new weapon or feature gets an E2E test                     |
 | `scripts/`                | `spdx.mjs` (SPDX check and fixer), `capture-media.mjs` (README screenshots and GIF), `capture-weapons.mjs` (one clip per weapon for `docs/weapons_preview.md`), `history_chart.py` (README growth and coverage chart)                                        |                                                                  |
@@ -49,7 +49,7 @@ npm run typecheck
 npm test           # Vitest
 npm run profile    # measure the rules core stage by stage (bench/, see docs/PERFORMANCE.md)
 npm run profile:decisions # measure individual AI attack searches
-npm run coverage   # Vitest with v8 coverage of src/core (thresholds enforced), report in coverage/
+npm run coverage   # Vitest with v8 coverage of all of src/ (thresholds enforced), report in coverage/
 npm run e2e        # Playwright, Google Chrome, builds and serves on :4173
 npm run verify     # lint, typecheck, coverage, build, e2e
 npm run capture-media -- http://localhost:4173   # regenerate README media from a preview build
@@ -108,7 +108,7 @@ python3 scripts/history_chart.py                 # redraw the README history cha
   collection, landing and damage, including hazards and faction allies.
 - **Factions:** friendly fire remains enabled. Allies share victory but retain team turns and ammo.
   Homing locks and AI targeting reject faction allies; allied kills must not earn enemy-kill awards.
-- **Verification:** `npm run verify` must be green before every commit. All four core coverage thresholds are 99%. Add or update unit tests
+- **Verification:** `npm run verify` must be green before every commit. All four coverage thresholds are 99%, for `src/` as a whole and for `src/core` on its own. Add or update unit tests
   for rule changes and E2E checks for user-visible flows.
 - **E2E in headless Chrome** renders with SwiftShader at about 2 fps: drive tests through
   `window.__allium` (`state()`, `startMatch()`, `fastForward()`, `stepFrames()`) instead of

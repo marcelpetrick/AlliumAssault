@@ -138,12 +138,20 @@ the things a match contains, the phases, the turn actions, the events and the tu
 is the remaining half of the finding: splitting it is best done the next time it changes, which the
 profiling work in 1.56.0 deliberately did not force.
 
-### 10 — OPEN · The renderer and the UI have no unit tests
+### 10 — FIXED (December 2026) · The renderer and the UI have no unit tests
 
-`src/render` and `src/ui` are covered only by the browser suite, which is the right call for the
-scene and the DOM, but pure helpers inside them — the map preview's terrain sampling, the weapon
-bar's hotkey labels, the HUD's formatting — could be unit tested without a GPU. Worth doing when one
-of them next changes rather than as a sweep.
+`src/render` and `src/ui` were covered only by the browser suite. Coverage was measured over
+`src/core` alone, so the gate said nothing about the other half of the code: counted over all of
+`src/`, the unit tests reached 42.93% of lines and 57.49% of branches.
+
+**Resolution.** The renderer now runs in Vitest on Babylon's NullEngine, the UI and the app shell on
+happy-dom, and the synthesizer on a recorded Web Audio graph. Coverage is measured over everything in
+`src/` and enforced at 99% for statements, branches, functions and lines, with `src/core` held to the
+same mark on its own. What a frame looks like is still for the browser suite.
+
+The first run found a real defect: `decorations.ts` and `environment.ts` scattered trees and ground
+props through Babylon's thin instances without importing the module that implements them. The calls
+were silent no-ops, so the scenery showed one of each prop instead of hundreds.
 
 ## Checked and found sound
 

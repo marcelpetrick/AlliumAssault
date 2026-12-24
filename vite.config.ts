@@ -19,12 +19,17 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text-summary', 'text', 'html', 'lcov', 'json-summary'],
       reportsDirectory: 'coverage',
-      // Only the game rules are unit tested. `src/render`, `src/ui`, `src/app.ts` and `src/audio.ts`
-      // need a GPU context or the DOM, so they are covered by the Playwright suite in `e2e/`
-      // instead; measuring them here would report a number that no unit test could ever move.
-      include: ['src/core/**/*.ts'],
-      // The rules core is meant to stay fully exercised; raise these when the numbers allow it.
-      thresholds: { statements: 99, branches: 99, functions: 99, lines: 99 },
+      // Everything the game ships. The renderer runs on Babylon's NullEngine and the UI on a DOM
+      // without a browser (see `tests/support`); how it looks is still for the suite in `e2e/`.
+      include: ['src/**/*.ts'],
+      thresholds: {
+        statements: 99,
+        branches: 99,
+        functions: 99,
+        lines: 99,
+        // The rules core has to reach the mark on its own, not on the average with the rest.
+        'src/core/**/*.ts': { statements: 99, branches: 99, functions: 99, lines: 99 },
+      },
     },
   },
 });
