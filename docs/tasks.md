@@ -12,6 +12,7 @@ Status: ☐ open · ☑ done
 
 | #    | Task                                                                                                            | Status | Version        |
 | ---- | --------------------------------------------------------------------------------------------------------------- | ------ | -------------- |
+| T194 | Unit test the sound synthesizer                                                                                 | ☑      | 1.84.19        |
 | T193 | Unit test the menus, HUD, map preview and settings                                                              | ☑      | 1.84.18        |
 | T192 | Restore the missing trees and ground props                                                                      | ☑      | 1.84.17        |
 | T191 | Correct the entry chunk size in the build configuration                                                         | ☑      | 1.84.16        |

@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.19] — 2026-12-24
+
+- Unit test the sound synthesizer on a recorded Web Audio graph.
+
 ## [1.84.18] — 2026-12-24
 
 - Unit test the menus, HUD, map preview and stored settings on happy-dom.
