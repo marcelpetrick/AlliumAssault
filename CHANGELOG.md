@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.15] — 2026-12-24
+
+- Update the Pages artifact upload action to v5.0.1.
+
 ## [1.84.14] — 2026-12-24
 
 - Update the minimatch and re2js overrides and remove the redundant smol-toml override.
