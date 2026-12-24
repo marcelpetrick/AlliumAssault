@@ -12,6 +12,7 @@ Status: ☐ open · ☑ done
 
 | #    | Task                                                                                                            | Status | Version        |
 | ---- | --------------------------------------------------------------------------------------------------------------- | ------ | -------------- |
+| T196 | Unit test the app shell and entry point                                                                         | ☑      | 1.84.21        |
 | T195 | Unit test the renderer                                                                                          | ☑      | 1.84.20        |
 | T194 | Unit test the sound synthesizer                                                                                 | ☑      | 1.84.19        |
 | T193 | Unit test the menus, HUD, map preview and settings                                                              | ☑      | 1.84.18        |

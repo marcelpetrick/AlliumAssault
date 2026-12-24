@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.21] — 2026-12-24
+
+- Unit test input, frame pacing, pausing, event sounds and the entry point.
+
 ## [1.84.20] — 2026-12-24
 
 - Unit test the renderer against the real scene graph on the Babylon.js NullEngine.
