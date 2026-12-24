@@ -12,6 +12,7 @@ Status: ☐ open · ☑ done
 
 | #    | Task                                                                                                            | Status | Version        |
 | ---- | --------------------------------------------------------------------------------------------------------------- | ------ | -------------- |
+| T191 | Correct the entry chunk size in the build configuration                                                         | ☑      | 1.84.16        |
 | T190 | Update the Pages artifact action                                                                                | ☑      | 1.84.15        |
 | T189 | Refresh the transitive dependency overrides                                                                     | ☑      | 1.84.14        |
 | T188 | Update Babylon.js to 9.40.0                                                                                     | ☑      | 1.84.13        |

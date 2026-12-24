@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.16] — 2026-12-24
+
+- Correct the measured entry chunk size in the Vite configuration comment.
+
 ## [1.84.15] — 2026-12-24
 
 - Update the Pages artifact upload action to v5.0.1.
