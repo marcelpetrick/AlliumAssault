@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.47] — 2026-12-25
+
+- Fix dragging the view on high-density screens: it follows the pointer instead of lagging behind.
+
 ## [1.84.46] — 2026-12-25
 
 - Fix mines and tombstones losing their colours when another one disappears.

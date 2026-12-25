@@ -325,11 +325,14 @@ export class World {
     this.scene.render();
   }
 
-  /** Pan by screen pixels; the camera stops auto-following for a few seconds. */
+  /** Pan by CSS pixels; the camera stops auto-following for a few seconds. */
   pan(dx: number, dy: number): void {
-    const perPixel = (2 * this.distance * Math.tan(this.camera.fov / 2)) / this.scene.getEngine().getRenderHeight();
-    this.goal.x -= dx * perPixel * this.scene.getEngine().getHardwareScalingLevel();
-    this.goal.y += dy * perPixel * this.scene.getEngine().getHardwareScalingLevel();
+    const engine = this.scene.getEngine();
+    // The drag is in CSS pixels: one of them covers several rendered ones on a high-density screen.
+    const cssHeight = engine.getRenderHeight() * engine.getHardwareScalingLevel();
+    const perPixel = (2 * this.distance * Math.tan(this.camera.fov / 2)) / cssHeight;
+    this.goal.x -= dx * perPixel;
+    this.goal.y += dy * perPixel;
     this.manualUntil = this.time + 4;
   }
 

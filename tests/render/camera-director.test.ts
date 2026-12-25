@@ -264,6 +264,15 @@ describe('what the camera looks at', () => {
     expect(drawnTo(3)).toEqual(near(x - seen / 4, y + seen / 8));
   });
 
+  it('the same stretch of a drag on a high-density screen, which renders several pixels for each of it', () => {
+    const { x, y } = world.focusPoint;
+    const seen = 160 * Math.tan(0.36);
+    // Twice the density: the canvas is as large as before, so half as many CSS pixels cover it.
+    vi.spyOn(world.scene.getEngine(), 'getHardwareScalingLevel').mockReturnValue(0.5);
+    world.pan(VIEW.height / 8, VIEW.height / 16);
+    expect(drawnTo(3)).toEqual(near(x - seen / 4, y + seen / 8));
+  });
+
   it('a doomed buddy calmly, a tumbling one quickly, and nothing new once the match is over', () => {
     const [, second, third] = game.buddies;
     game.phase = 'deaths';
