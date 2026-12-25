@@ -116,6 +116,11 @@ describe('the garlic bulb', () => {
     expect([clove(30), clove(-90)]).toEqual([expect.closeTo(0.6237, 5), expect.closeTo(0.6237, 5)]);
   });
 
+  it('sends its cloves to the graphics card, not only to the copy in memory', () => {
+    // Babylon ignores new vertices for a mesh that was not built to be updated.
+    expect([VertexBuffer.PositionKind, VertexBuffer.NormalKind].map((kind) => bulb().getVertexBuffer(kind)?.isUpdatable())).toEqual([true, true]);
+  });
+
   it('is ivory, blushing lavender between the cloves and towards the neck', () => {
     const colour = (y: number, degrees: number) => vertices().find((v) => Math.abs(v.y - y) < 1e-6 && v.degrees === degrees)!.colour;
     const blushed = (share: number) => [0.98 - 0.16 * share, 0.95 - 0.27 * share, 0.88 + 0.02 * share, 1].map((v) => expect.closeTo(v, 4) as number);

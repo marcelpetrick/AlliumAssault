@@ -78,7 +78,7 @@ function createBulb(scene: Scene, material: StandardMaterial): Mesh {
     [0.08, 1.02],
     [0.035, 1.12],
   ].map(([r, y]) => new Vector3(r, y, 0));
-  const mesh = MeshBuilder.CreateLathe('bulb', { shape: profile, tessellation: 36, closed: true }, scene);
+  const mesh = MeshBuilder.CreateLathe('bulb', { shape: profile, tessellation: 36, closed: true, updatable: true }, scene);
   const positions = defined(mesh.getVerticesData(VertexBuffer.PositionKind), 'bulb vertex positions');
   const colors = new Float32Array((positions.length / 3) * 4);
   const ivory = new Color3(0.98, 0.95, 0.88);

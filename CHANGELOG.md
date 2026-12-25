@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.48] — 2026-12-25
+
+- Fix the garlic buddies: the ridges of their cloves show, and eyes and mouth are no longer buried in the bulb.
+
 ## [1.84.47] — 2026-12-25
 
 - Fix dragging the view on high-density screens: it follows the pointer instead of lagging behind.
