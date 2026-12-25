@@ -15,29 +15,33 @@ export class FakeParam {
   value = 0;
   /** Every scheduled target value, in call order. */
   readonly targets: number[] = [];
-  private schedule(value: number, time: number): this {
+  /** Every call as [method, value, time, time constant], in call order. */
+  readonly events: [method: string, value: number, time: number, constant?: number][] = [];
+  private schedule(method: string, value: number, time: number, constant?: number): this {
     finite(value, time);
     if (time < 0) throw new RangeError('negative time');
+    this.events.push(constant === undefined ? [method, value, time] : [method, value, time, constant]);
     this.targets.push(value);
     this.value = value;
     return this;
   }
   setValueAtTime(value: number, time: number): this {
-    return this.schedule(value, time);
+    return this.schedule('set', value, time);
   }
   linearRampToValueAtTime(value: number, time: number): this {
-    return this.schedule(value, time);
+    return this.schedule('lin', value, time);
   }
   exponentialRampToValueAtTime(value: number, time: number): this {
     if (value <= 0) throw new RangeError('exponential ramp to zero');
-    return this.schedule(value, time);
+    return this.schedule('exp', value, time);
   }
   setTargetAtTime(value: number, time: number, constant: number): this {
     finite(constant);
-    return this.schedule(value, time);
+    return this.schedule('target', value, time, constant);
   }
   cancelScheduledValues(time: number): this {
     finite(time);
+    this.events.push(['cancel', 0, time]);
     return this;
   }
 }
@@ -59,6 +63,8 @@ export class FakeNode {
   disconnected = false;
   startedAt: number | null = null;
   stoppedAt: number | null = null;
+  /** Where in its buffer a player began, in seconds. */
+  offset: number | null = null;
 
   constructor(readonly kind: string) {}
 
@@ -68,10 +74,11 @@ export class FakeNode {
   disconnect(): void {
     this.disconnected = true;
   }
-  start(time = 0): void {
+  start(time = 0, offset?: number): void {
     if (this.startedAt !== null) throw new Error('source started twice');
     finite(time);
     this.startedAt = time;
+    this.offset = offset ?? null;
   }
   stop(time = 0): void {
     if (this.startedAt === null) throw new Error('source stopped before it started');

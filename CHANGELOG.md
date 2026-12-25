@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.38] — 2026-12-25
+
+- Compare every synthesized sound with its recipe, reject empty texts in all four languages, and check
+  menus, HUD, settings, presets, map preview and input on both sides of their limits.
+
 ## [1.84.37] — 2026-12-25
 
 - Compare effect models, bursts, scenery, palettes, buddies, textures and the camera with explicit

@@ -12,6 +12,7 @@ Status: ☐ open · ☑ done
 
 | #    | Task                                                                                                            | Status | Version        |
 | ---- | --------------------------------------------------------------------------------------------------------------- | ------ | -------------- |
+| T213 | Check sounds, menus, HUD, settings and texts by value                                                           | ☑      | 1.84.38        |
 | T212 | Check effects, scenery, buddies and camera by value                                                             | ☑      | 1.84.37        |
 | T211 | Check AI decisions by weapon, aim, target and route                                                             | ☑      | 1.84.36        |
 | T210 | Pin the exact outcomes of the game rules in unit tests                                                          | ☑      | 1.84.35        |
