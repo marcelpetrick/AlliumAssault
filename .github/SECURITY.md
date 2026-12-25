@@ -27,5 +27,6 @@ dependency, a tampered release artefact — are just as welcome as ones about th
   Use `npm audit` for the complete tree and `npm audit --omit=dev` for production dependencies.
 - Pushes to `master` and pull requests run verification, REUSE and workflow lint. Release and
   Pages workflows run verification before publishing.
-- Release artefacts are built by the release workflow and published with a SHA-256 checksum.
+- Release artefacts are built by the release workflow and published with a SHA-256 checksum
+  and a software bill of materials in SPDX and CycloneDX format. CI validates both formats on every push.
 - The game asks for no permissions and loads nothing at runtime but its own bundle and a web font.

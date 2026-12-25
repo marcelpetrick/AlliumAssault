@@ -386,8 +386,8 @@ The bot remembers failed crate routes for that turn rather than repeatedly launc
 
 ```mermaid
 flowchart LR
-  dev["Developer"] -- "push master / pull request" --> ci["CI workflow<br/>linters, typecheck, Vitest, build,<br/>Playwright in Google Chrome,<br/>REUSE check, actionlint"]
-  dev -- "push tag vX.Y.Z" --> rel["Release workflow<br/>lint, typecheck, coverage, build,<br/>Playwright, tag = package.json,<br/>zip + SHA-256, notes from CHANGELOG"]
+  dev["Developer"] -- "push master / pull request" --> ci["CI workflow<br/>linters, typecheck, Vitest, build,<br/>Playwright in Google Chrome,<br/>REUSE check, actionlint,<br/>SBOM validation"]
+  dev -- "push tag vX.Y.Z" --> rel["Release workflow<br/>lint, typecheck, coverage, build,<br/>Playwright, tag = package.json,<br/>zip + SHA-256, SPDX and CycloneDX SBOM,<br/>notes from CHANGELOG"]
   dev -- "push tag vX.Y.Z" --> pages["Pages workflow<br/>lint, typecheck, coverage,<br/>build, Playwright,<br/>coverage badge files, then deploy dist/"]
   pages --> site[("GitHub Pages<br/>marcelpetrick.github.io/AlliumAssault")]
   rel --> release[("GitHub Release")]
@@ -402,6 +402,10 @@ and a `CHANGELOG.md` entry. Only releases get a `vX.Y.Z` tag. See the Versioning
 All three workflows run the browser suite, the release one included: a tag cannot publish a build
 that the only gate watching the renderer actually run has not seen. The release also refuses to
 publish unless the tag matches the version in `package.json`.
+
+`scripts/sbom.mjs` writes the bill of materials from the installed runtime dependencies and ties it to
+the ZIP by SHA-256. It fails when a runtime dependency in the lockfile is missing, and CI checks both
+documents with the official SPDX and CycloneDX validators.
 
 ## 10. Key decisions
 

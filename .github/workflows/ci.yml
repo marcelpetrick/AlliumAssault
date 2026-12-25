@@ -33,6 +33,46 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: raven-actions/actionlint@b2c081142d48083ced1b35912160cab58b91b816 # v2.3.0
 
+  # The release ships these documents; the official validators see them on every push, not only then.
+  sbom:
+    name: Bill of materials
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+      - name: Generate SPDX and CycloneDX documents
+        run: |
+          mkdir sbom
+          (cd dist && zip -qr "../sbom/allium-assault-$(node -p "require('./../package.json').version")-web.zip" .)
+          node scripts/sbom.mjs sbom/*-web.zip
+      - name: Validate them with the official SPDX and CycloneDX tools
+        run: |
+          python3 -m venv "$RUNNER_TEMP/validators"
+          "$RUNNER_TEMP/validators/bin/pip" install --quiet 'spdx-tools==0.8.3' 'cyclonedx-python-lib[json-validation]==11.14.0'
+          "$RUNNER_TEMP/validators/bin/pyspdxtools" --infile sbom/*.spdx.json
+          "$RUNNER_TEMP/validators/bin/python" - sbom/*.cdx.json <<'PY'
+          import sys
+          from cyclonedx.schema import SchemaVersion
+          from cyclonedx.validation.json import JsonStrictValidator
+
+          with open(sys.argv[1], encoding="utf-8") as document:
+              error = JsonStrictValidator(SchemaVersion.V1_5).validate_str(document.read())
+          sys.exit(str(error) if error else 0)
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sbom
+          path: sbom/*.json
+          retention-days: 30
+
   verify:
     name: Lint, test, build, E2E
     runs-on: ubuntu-latest

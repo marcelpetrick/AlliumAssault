@@ -260,8 +260,10 @@ npm run lint:reuse   # official REUSE tool (needs uv)
 ```
 
 A `v*` tag triggers the Release and Pages workflows. They run the verification gate before
-publishing the static web ZIP and its SHA-256 checksum or deploying the playable site to
-[GitHub Pages](https://marcelpetrick.github.io/AlliumAssault/).
+publishing the static web ZIP or deploying the playable site to
+[GitHub Pages](https://marcelpetrick.github.io/AlliumAssault/). Next to the ZIP, every release carries
+its SHA-256 checksum and a software bill of materials in SPDX 2.3 (`.spdx.json`) and CycloneDX 1.5
+(`.cdx.json`) format, listing the libraries compiled into the game.
 
 ## Versioning
 

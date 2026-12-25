@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.39] — 2026-12-25
+
+- Attach a software bill of materials in SPDX 2.3 and CycloneDX 1.5 format to every release. It lists
+  the libraries compiled into the game and names the ZIP by its SHA-256.
+- Validate both documents with the official SPDX and CycloneDX tools on every push.
+
 ## [1.84.38] — 2026-12-25
 
 - Compare every synthesized sound with its recipe, reject empty texts in all four languages, and check
