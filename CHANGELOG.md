@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.37] — 2026-12-25
+
+- Compare effect models, bursts, scenery, palettes, buddies, textures and the camera with explicit
+  positions, sizes, colours and lifetimes.
+
 ## [1.84.36] — 2026-12-25
 
 - Check the AI’s weapon choice, shot preview, blast scoring, crate choice, turns and routes, and the
