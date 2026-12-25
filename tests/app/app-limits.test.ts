@@ -4,7 +4,7 @@
 
 /** The app's frame loop, resets and event sounds on both sides of each limit. */
 
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../../src/app';
 import type { Game, GameEvent, MatchConfig } from '../../src/core/game';
 import { query } from '../../src/ui/dom';
@@ -12,6 +12,7 @@ import { config, team } from '../helpers';
 import { installCanvas2d } from '../support/canvas2d';
 import { AppEngine, openPage, type Page } from '../support/headlessBrowser';
 import { seedRandom } from '../support/random';
+import { onceBeforeTests } from '../support/once';
 
 vi.mock('@babylonjs/core/Engines/engine', async () => ({ Engine: (await import('../support/headlessBrowser')).AppEngine }));
 // Nothing here looks at the picture, so the scene is a stand-in: building a real one takes a hundred
@@ -53,7 +54,7 @@ function duel(overrides: Partial<MatchConfig> = {}): Game {
   return game();
 }
 
-beforeAll(() => {
+onceBeforeTests(() => {
   page = openPage();
   app = new App(page.canvas, page.ui);
 });

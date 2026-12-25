@@ -2,11 +2,12 @@
 // SPDX-FileCopyrightText: 2026 Marcel Petrick <mail@marcelpetrick.it>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-import { afterAll, beforeAll, expect, it, vi } from 'vitest';
+import { afterAll, expect, it, vi } from 'vitest';
 import type { AlliumHook } from '../../src/main';
 import { config, team } from '../helpers';
 import { AppEngine, openPage, type Page } from '../support/headlessBrowser';
 import { VIEW } from '../support/headlessEngine';
+import { onceBeforeTests } from '../support/once';
 
 vi.mock('@babylonjs/core/Engines/engine', async () => ({ Engine: (await import('../support/headlessBrowser')).AppEngine }));
 vi.setConfig({ testTimeout: 60_000, hookTimeout: 60_000 });
@@ -14,7 +15,7 @@ vi.setConfig({ testTimeout: 60_000, hookTimeout: 60_000 });
 let page: Page;
 let hook: AlliumHook;
 
-beforeAll(async () => {
+onceBeforeTests(async () => {
   page = openPage();
   await import('../../src/main');
   hook = (window as unknown as { __allium: AlliumHook }).__allium;

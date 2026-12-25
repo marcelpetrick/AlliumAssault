@@ -4,7 +4,7 @@
 
 /** Keys and pointer: who may steer, what counts as a click, and where on the map it lands. */
 
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
+import { afterAll, afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
 import { App } from '../../src/app';
 import type { Game } from '../../src/core/game';
 import type { WeaponId } from '../../src/core/weapons';
@@ -13,6 +13,7 @@ import { config, team } from '../helpers';
 import { installCanvas2d } from '../support/canvas2d';
 import { openPage, type Page } from '../support/headlessBrowser';
 import { seedRandom } from '../support/random';
+import { onceBeforeTests } from '../support/once';
 
 const engineArgs = vi.hoisted(() => [] as unknown[][]);
 vi.mock('@babylonjs/core/Engines/engine', async () => {
@@ -81,7 +82,7 @@ function armed(weapon: WeaponId): Game {
 /** The canvas sits 100 pixels from the left and 50 from the top of the page. */
 const offsetCanvas = () => vi.spyOn(page.canvas, 'getBoundingClientRect').mockReturnValue(new DOMRect(100, 50, 1280, 720));
 
-beforeAll(() => {
+onceBeforeTests(() => {
   page = openPage();
   app = new App(page.canvas, page.ui);
   freshlyBuilt = { demo: app.demo, paused: app.paused, manual: app.manual };

@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 Marcel Petrick <mail@marcelpetrick.it>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../../src/app';
 import type { Sfx } from '../../src/audio';
 import type { Game, GameEvent, MatchConfig } from '../../src/core/game';
@@ -15,6 +15,7 @@ import { installCanvas2d } from '../support/canvas2d';
 import { AppEngine, openPage, type Page } from '../support/headlessBrowser';
 import { VIEW } from '../support/headlessEngine';
 import { seedRandom } from '../support/random';
+import { onceBeforeTests } from '../support/once';
 
 vi.mock('@babylonjs/core/Engines/engine', async () => ({ Engine: (await import('../support/headlessBrowser')).AppEngine }));
 // Building the ground mesh takes most of the time it takes to build a World. It has tests of its own in
@@ -76,7 +77,7 @@ function armed(weapon: WeaponId, overrides: Partial<MatchConfig> = {}): Game {
 }
 const screen = (x: number, y: number) => app.world!.project(x, y)!;
 
-beforeAll(() => {
+onceBeforeTests(() => {
   page = openPage();
   app = new App(page.canvas, page.ui);
 });
@@ -534,7 +535,7 @@ describe('the sound of events', () => {
   const crate = { type: 'cratePickup', crate: 1, buddy: 1, weapon: null, amount: 1, mystery: false, ...at } as const;
   const punch = { type: 'punch', buddy: 1, dx: 1, dy: 0, ...at } as const;
 
-  beforeAll(() => {
+  onceBeforeTests(() => {
     browser();
     duel();
   });

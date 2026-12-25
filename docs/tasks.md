@@ -18,7 +18,8 @@ Status: ☐ open · ☑ done
 | T220 | Show the clove ridges of the garlic bulb (`createBulb` updates a mesh that is not updatable)                    | ☐      |                |
 | T219 | Drag the view at the right speed on high-density screens (`pan` in `world.ts` scales the wrong way)             | ☐      |                |
 | T218 | Keep shared materials when one mine or grave is removed (`effects.ts` disposes them for all)                    | ☐      |                |
-| T217 | Release the December maintenance and list its open findings                                                     | ☑      | 1.84.42        |
+| T224 | Stop mutation testing from repeating the whole suite; release the December maintenance                          | ☑      | 1.84.43        |
+| T217 | List the open findings of the test work                                                                          | ☑      | 1.84.42        |
 | T216 | Finish the CI run of every commit on master                                                                     | ☑      | 1.84.41        |
 | T215 | Gate mutation testing at 80% and publish the score                                                              | ☑      | 1.84.40        |
 | T214 | Attach SPDX and CycloneDX bills of materials to every release                                                   | ☑      | 1.84.39        |
