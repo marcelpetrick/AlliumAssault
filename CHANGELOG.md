@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.53] — 2026-12-25
+
+- Release the fixes of 1.84.45 to 1.84.53:
+  - **Garlic buddies:** the ridges of their cloves show, and eyes and mouth are no longer buried in the bulb.
+  - **Computer opponents:** they can throw the Holy Garlic Grenade, and the hard one no longer expects
+    knockouts through the walls of a walled arena.
+  - **Dragging the view** follows the pointer on high-density screens.
+  - **Mines and tombstones** keep their colours when another one disappears.
+  - **Scenery:** garlic sprouts have a light and a dark leaf.
+  - **Updated:** two development dependencies; no known vulnerabilities.
+
 ## [1.84.52] — 2026-12-25
 
 - Update two pinned development dependencies: katex 0.19.2 and minimatch 11.0.23.
