@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.45] — 2026-12-25
+
+- Give mutation testing more time per runner: the slowest part took 99 of 120 minutes.
+
 ## [1.84.44] — 2026-12-25
 
 - Release the maintenance of 1.84.11 to 1.84.44:

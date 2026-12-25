@@ -23,7 +23,8 @@ jobs:
   mutants:
     name: Mutants ${{ matrix.shard }}/20
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    # The slowest shard, terrain generation, took 99 minutes.
+    timeout-minutes: 240
     strategy:
       fail-fast: false
       matrix:
