@@ -118,6 +118,11 @@ describe('previewing where a shot goes off', () => {
     const travelled = (lobbed?.x ?? 0) - 40 - 1.05 * Math.cos(0.8);
     expect(travelled).toBeGreaterThan(carry + 1);
     expect(travelled).toBeLessThan(carry + 16);
+    // Under ordinary gravity as well, where one step of the preview pulls harder than it may still move.
+    const ordinary = shoot('holy', { rock: FLAT, me: [0, 40, STAND], aim: 0.8, power: 0.5 });
+    expect(ordinary?.x).toBeGreaterThan(57);
+    expect(ordinary?.x).toBeLessThan(59.5);
+    expect(ordinary?.y).toBeCloseTo(FLOOR + 0.2, 1);
     // Over a bottomless gap it never comes to rest at all.
     expect(shoot('holy', { aim: 0.8, power: 0.5 })).toBeNull();
   });

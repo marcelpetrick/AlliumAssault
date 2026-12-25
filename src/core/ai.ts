@@ -136,6 +136,9 @@ export function simulateShot(
       : undefined;
   const dt = 1 / 20;
   const ax = game.wind * WIND_ACCEL * def.windInfluence;
+  // These steps are coarser than the game's: in one of them gravity alone gives a grenade lying on
+  // the ground more than REST_SPEED before the ground takes it away again.
+  const still = REST_SPEED + GRAVITY * game.terrain.gravityScale * def.gravityScale * dt;
   let rest = 0;
   for (let t = 0; t < (def.homing ? def.fuse : 7); t += dt) {
     age = t + dt;
@@ -154,7 +157,7 @@ export function simulateShot(
     if (hit === 'terrain' || hit === 'target') return { x: p.x, y: p.y };
     if (hit === 'water' || hit === 'out') return null;
     if (def.fuse > 0 && t + dt >= def.fuse) return { x: p.x, y: p.y };
-    rest = Math.hypot(p.vx, p.vy) < REST_SPEED ? rest + dt : 0;
+    rest = Math.hypot(p.vx, p.vy) < still ? rest + dt : 0;
     if (def.restFuse !== undefined && rest >= REST_TIME) return { x: p.x, y: p.y };
   }
   return null;

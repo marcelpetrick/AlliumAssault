@@ -620,6 +620,21 @@ describe('the price of reaching for a weapon', () => {
   });
 });
 
+describe('the holy grenade', () => {
+  it('is thrown at an enemy within reach on every level', () => {
+    const { game, me } = arena(FLAT, [
+      [0, 40, STAND],
+      [1, 65, STAND],
+    ]);
+    arm(game, { holy: 1 });
+    for (const level of ['easy', 'normal', 'hard'] as const) {
+      const chosen = plan(game, me, level);
+      expect([chosen.weapon, chosen.facing]).toEqual(['holy', 1]);
+      expect(chosen.score).toBeGreaterThan(0);
+    }
+  });
+});
+
 describe('searching a throw', () => {
   /** Best score over a level's whole grid of angles and powers, walked with the given stride. */
   const exhaustive = (game: Game, me: Buddy, weapon: WeaponId, angles: number, powers: number, stride: number) => {
