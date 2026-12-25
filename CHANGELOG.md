@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.33] — 2026-12-25
+
+- Raise the time limits of the CI, Pages and release jobs: the same verification took 15 minutes on
+  one runner and 26 on the next, close to the previous 30-minute limit.
+
 ## [1.84.32] — 2026-12-25
 
 - Recapture the README screenshots and battle GIF with the restored trees and ground props, redraw

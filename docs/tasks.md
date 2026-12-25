@@ -12,6 +12,7 @@ Status: ☐ open · ☑ done
 
 | #    | Task                                                                                                            | Status | Version        |
 | ---- | --------------------------------------------------------------------------------------------------------------- | ------ | -------------- |
+| T208 | Give the full verification jobs more time on slow runners                                                       | ☑      | 1.84.33        |
 | T207 | Refresh the README screenshots with the restored scenery                                                        | ☑      | 1.84.32        |
 | T206 | Keep the history chart on core coverage and let slow captures finish                                            | ☑      | 1.84.31        |
 | T205 | Separate the turn diagram labels and describe the published badges                                              | ☑      | 1.84.30        |
