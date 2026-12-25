@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.34] — 2026-12-25
+
+- Sound the self-destruct alarm once: the countdown announced its first second on the button press and
+  again on the next frame.
+
 ## [1.84.33] — 2026-12-25
 
 - Raise the time limits of the CI, Pages and release jobs: the same verification took 15 minutes on

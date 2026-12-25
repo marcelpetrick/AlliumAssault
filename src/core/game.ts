@@ -954,7 +954,7 @@ export class Game {
         action.left -= dt;
         {
           const seconds = Math.ceil(Math.max(0, action.left));
-          if (seconds < action.ticked || action.ticked === 0) {
+          if (seconds < action.ticked) {
             action.ticked = seconds;
             this.emit({ type: 'panic', buddy: b.id, seconds });
           }
@@ -1458,9 +1458,9 @@ export class Game {
 
   /** Press the detonator: the buddy panics, and PANIC_TIME later it takes the hillside with it. */
   private selfDestruct(b: Buddy): void {
-    this.action = { kind: 'panic', buddy: b.id, left: PANIC_TIME, ticked: 0 };
+    this.action = { kind: 'panic', buddy: b.id, left: PANIC_TIME, ticked: Math.ceil(PANIC_TIME) };
     this.setPhase('panicking');
-    this.emit({ type: 'panic', buddy: b.id, seconds: Math.ceil(PANIC_TIME) });
+    this.emit({ type: 'panic', buddy: b.id, seconds: this.action.ticked });
   }
 
   /** The blast itself, once the countdown has run out or the buddy was killed mid-panic. */
