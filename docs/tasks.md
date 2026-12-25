@@ -12,6 +12,7 @@ Status: ☐ open · ☑ done
 
 | #    | Task                                                                                                            | Status | Version        |
 | ---- | --------------------------------------------------------------------------------------------------------------- | ------ | -------------- |
+| T211 | Check AI decisions by weapon, aim, target and route                                                             | ☑      | 1.84.36        |
 | T210 | Pin the exact outcomes of the game rules in unit tests                                                          | ☑      | 1.84.35        |
 | T209 | Sound the self-destruct alarm once                                                                              | ☑      | 1.84.34        |
 | T208 | Give the full verification jobs more time on slow runners                                                       | ☑      | 1.84.33        |

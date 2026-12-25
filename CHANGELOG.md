@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.36] — 2026-12-25
+
+- Check the AI’s weapon choice, shot preview, blast scoring, crate choice, turns and routes, and the
+  rope solver, by exact results in small arenas.
+
 ## [1.84.35] — 2026-12-25
 
 - Check commands, encounters, timed weapons, the scoreboard, terrain edits and body physics by their
