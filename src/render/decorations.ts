@@ -237,6 +237,8 @@ export class Decorations {
     leafA.position.set(-0.05, 0.45, 0);
     leafA.rotation.z = 0.25;
     const leafB = leafA.clone('leafB');
+    // A clone shares its vertices, and with them the colour painted on each leaf below.
+    leafB.makeGeometryUnique();
     leafB.position.x = 0.05;
     leafB.rotation.z = -0.3;
     return this.finish([bulb, leafA, leafB], 'sprout', [new Color3(0.97, 0.94, 0.88), theme.grassDark, theme.grass]);

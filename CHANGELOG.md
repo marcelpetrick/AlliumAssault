@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.49] — 2026-12-25
+
+- Fix the garlic sprouts of the scenery: one of their two leaves is darker, as intended.
+
 ## [1.84.48] — 2026-12-25
 
 - Fix the garlic buddies: the ridges of their cloves show, and eyes and mouth are no longer buried in the bulb.

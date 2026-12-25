@@ -163,16 +163,15 @@ describe('props near a blast', () => {
 });
 
 describe('what props are made of', () => {
-  const sprout = (leaf: string) => [
+  const sprout = (dark: string, light: string) => [
     'bulb | 0.28 0.28 0.28 | 0 0.1 0 | 0 0 0 | scaled 1 0.8 1 | 0.97 0.94 0.88 1',
-    'leafA | 0.06 0.6 0.06 | -0.05 0.45 0 | 0 0 0.25',
-    `leafB | 0.06 0.6 0.06 | 0.05 0.45 0 | 0 0 -0.3 | ${leaf}`,
+    `leafA | 0.06 0.6 0.06 | -0.05 0.45 0 | 0 0 0.25 | ${dark}`,
+    `leafB | 0.06 0.6 0.06 | 0.05 0.45 0 | 0 0 -0.3 | ${light}`,
   ];
-  /** The first leaf of the sprout is a copy that shares its paint with the second; only that one counts. */
   const welded = (theme: Theme) => {
     const lists = watchWelding();
     scatter(new Ground(6, 4), theme);
-    return lists.map((parts) => parts.map((p) => (p.startsWith('leafA') ? p.split(' | ').slice(0, 4).join(' | ') : p)));
+    return lists;
   };
 
   it('grass is three blades, each taller than the last, fanned out', () => {
@@ -202,7 +201,7 @@ describe('what props are made of', () => {
         'cap | 0.34 0.17 0.34 | 0 0.26 0 | 0 0 0 | 0.85 0.2 0.18 1',
         'spot | 0.077 0.077 0.077 | 0.05 0.38 -0.1 | 0 0 0 | 1 1 1 1',
       ],
-      sprout('0.455 0.788 0.298 1'),
+      sprout('0.247 0.561 0.204 1', '0.455 0.788 0.298 1'),
     ]);
   });
 
@@ -227,7 +226,7 @@ describe('what props are made of', () => {
       gumdrop('1 0.55 0.2', '1.1 0.605 0.22'),
       gumdrop('0.55 0.45 1', '0.605 0.495 1.1'),
       [cane(0.07, red), cane(0.21, cream), cane(0.35, red), cane(0.49, cream), cane(0.63, red), `caneHook | 0.328 0.174 0.09 | 0 0 0 | 0 0 0 | ${red} 1`],
-      sprout('1 0.624 0.816 1'),
+      sprout('0.941 0.416 0.682 1', '1 0.624 0.816 1'),
     ]);
   });
 
@@ -267,7 +266,7 @@ describe('what props are made of', () => {
       'iceShard | 0.12 0.4 0.12 | 0 0.22 0 | 0 0 0 | 0.8 0.95 1 1',
       'iceShard | 0.12 0.3 0.12 | 0.12 0.22 0 | 0 0 0.4 | 0.6 0.85 1 1',
     ]);
-    expect(garlic).toEqual(sprout('0.957 0.976 1 1'));
+    expect(garlic).toEqual(sprout('0.788 0.863 0.937 1', '0.957 0.976 1 1'));
   });
 
   it('all share one dull paint seen from both sides, take shadows and let clicks through', () => {

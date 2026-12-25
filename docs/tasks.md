@@ -14,7 +14,7 @@ Status: ☐ open · ☑ done
 | ---- | --------------------------------------------------------------------------------------------------------------- | ------ | -------------- |
 | T223 | Check whether the AI counts a shove past the wall of a walled arena as a knockout (`shovedOut`)                 | ☐      |                |
 | T222 | Check whether the AI can plan a Holy Garlic Grenade: a resting one may never settle in its simulation           | ☐      |                |
-| T221 | Show the dark leaf of the sprout prop (both leaves in `decorations.ts` share their colours)                     | ☐      |                |
+| T221 | Show the dark leaf of the sprout prop (both leaves in `decorations.ts` shared their colours)                    | ☑      | 1.84.49        |
 | T220 | Show the clove ridges of the garlic bulb (`createBulb` updated a mesh that was not updatable)                   | ☑      | 1.84.48        |
 | T219 | Drag the view at the right speed on high-density screens (`pan` in `world.ts` scaled the wrong way)             | ☑      | 1.84.47        |
 | T218 | Keep shared materials when one mine or grave is removed (`effects.ts` disposed them for all)                    | ☑      | 1.84.46        |
