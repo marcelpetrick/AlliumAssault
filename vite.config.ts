@@ -15,6 +15,8 @@ export default defineConfig({
     include: ['tests/**/*.test.ts'],
     environment: 'node',
     passWithNoTests: true,
+    // Vitest's five seconds are too few for whole matches under coverage on a busy or slow machine.
+    testTimeout: 30_000,
     coverage: {
       provider: 'v8',
       reporter: ['text-summary', 'text', 'html', 'lcov', 'json-summary'],

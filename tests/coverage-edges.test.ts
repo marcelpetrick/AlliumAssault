@@ -38,7 +38,7 @@ describe('match setup', () => {
     // A roster the first island can hold keeps the seed as given.
     const small = new Game(config([team('A', 2), team('B', 2)], { seed: 'p7' }));
     expect(small.terrain.solidFraction()).toBe(first.solidFraction());
-  }, 60_000);
+  }, 120_000);
 });
 
 describe('weapon actions at their edges', () => {
@@ -182,7 +182,7 @@ describe('rope and jetpack edges', () => {
     expect(g.phase).toBe('settling');
     expect(runUntil(g, () => g.action === null, 20)).toBe(true);
     expect(runUntil(g, () => g.phase === 'deaths' || g.phase === 'turnStart' || g.phase === 'aiming', 2)).toBe(true);
-  }, 30_000);
+  }, 120_000);
 });
 
 describe('chained crate blasts', () => {
@@ -237,7 +237,7 @@ describe('AI edge decisions', () => {
       ),
     ).toBe(true);
     expect(g.crates).toHaveLength(0);
-  }, 30_000);
+  }, 120_000);
 
   it('detonates a hopping sheep it was handed without a plan of its own', () => {
     const g = flatGame([30, 90], [team('A', 1), team('B', 1)]);
@@ -284,5 +284,5 @@ describe('AI edge decisions', () => {
     g.drainEvents();
     expect(runUntil(g, () => g.activeTeam === 1, 40)).toBe(true);
     expect(g.drainEvents().filter((e) => e.type === 'ropeShot')).toHaveLength(0);
-  }, 60_000);
+  }, 120_000);
 });

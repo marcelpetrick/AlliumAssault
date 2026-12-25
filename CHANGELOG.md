@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.35] — 2026-12-25
+
+- Check commands, encounters, timed weapons, the scoreboard, terrain edits and body physics by their
+  exact results on both sides of each limit, and give long tests enough time on slow machines.
+
 ## [1.84.34] — 2026-12-25
 
 - Sound the self-destruct alarm once: the countdown announced its first second on the button press and
