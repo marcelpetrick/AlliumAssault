@@ -12,9 +12,10 @@ on:
 permissions:
   contents: read
 
+# A newer push replaces the run of a pull request. On master every commit keeps its own run.
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   reuse:

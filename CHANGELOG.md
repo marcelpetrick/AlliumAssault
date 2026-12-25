@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.41] — 2026-12-25
+
+- Finish the CI run of every push to `master`; a newer push used to cancel it.
+
 ## [1.84.40] — 2026-12-25
 
 - Test the tests: StrykerJS changes all of `src/` in about 16,000 small ways on every push to `master`
