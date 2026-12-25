@@ -241,8 +241,10 @@ function shovedOut(game: Game, target: Buddy, vx: number, vy: number): boolean {
   // Time to come down a metre below where it started, which is where the ground normally is.
   const pull = GRAVITY * t.gravityScale;
   const flight = (vy + Math.sqrt(Math.max(0, vy * vy + 2 * pull))) / pull;
-  const land = target.body.x + vx * flight;
-  if (land < 0 || land > t.width) return true;
+  let land = target.body.x + vx * flight;
+  // The walls of a walled arena stop them: they come down at the foot of the wall instead.
+  if (t.walled) land = clamp(land, target.body.radius, t.width - target.body.radius);
+  else if (land < 0 || land > t.width) return true;
   return surfaceAt(t, land) <= t.waterLevel + 0.2;
 }
 

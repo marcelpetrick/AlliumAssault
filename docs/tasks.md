@@ -12,7 +12,7 @@ Status: ☐ open · ☑ done
 
 | #    | Task                                                                                                            | Status | Version        |
 | ---- | --------------------------------------------------------------------------------------------------------------- | ------ | -------------- |
-| T223 | Check whether the AI counts a shove past the wall of a walled arena as a knockout (`shovedOut`)                 | ☐      |                |
+| T223 | Stop the AI from counting a shove past the wall of a walled arena as a knockout (`shovedOut`)                   | ☑      | 1.84.51        |
 | T222 | Let the AI plan a Holy Garlic Grenade: a resting one never settled in its simulation                            | ☑      | 1.84.50        |
 | T221 | Show the dark leaf of the sprout prop (both leaves in `decorations.ts` shared their colours)                    | ☑      | 1.84.49        |
 | T220 | Show the clove ridges of the garlic bulb (`createBulb` updated a mesh that was not updatable)                   | ☑      | 1.84.48        |

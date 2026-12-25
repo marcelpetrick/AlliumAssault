@@ -146,6 +146,38 @@ describe('knocking somebody into the water with a blast', () => {
   });
 });
 
+describe('knocking somebody off the edge of the map with a blast', () => {
+  const SHOVE: WeaponDef = { ...WEAPONS.bazooka, radius: 10, damage: 10, force: 20 };
+  const hard = knowing({ knockback: true });
+  /** Worth of a blast beside an enemy one unit from the given edge, pushing them outwards. */
+  const push = (edge: 'left' | 'right', walled: boolean, rock: Rock = FLAT) => {
+    const width = arena(rock, [[0, 40, STAND]]).game.terrain.width;
+    const x = edge === 'left' ? 1 : width - 1;
+    const { game, me } = arena(
+      rock,
+      [
+        [0, 40, STAND],
+        [1, x, STAND],
+      ],
+      { walled },
+    );
+    return scoreBlast(game, me, edge === 'left' ? x + 1 : x - 1, STAND, SHOVE, hard);
+  };
+
+  it('finishes them in an open arena', () => {
+    expect([push('left', false), push('right', false)]).toEqual([100 + KILL, 100 + KILL]);
+  });
+
+  it('only hurts them where a wall holds them back', () => {
+    expect([push('left', true), push('right', true)]).toEqual([expect.closeTo(at(1, 10, 10), 10), expect.closeTo(at(1, 10, 10), 10)]);
+  });
+
+  it('still drowns them where the sea reaches the foot of the wall', () => {
+    const shore: Rock = (x, y) => Math.min(FLOOR - y, x - 0.8);
+    expect(push('left', true, shore)).toBe(100 + KILL);
+  });
+});
+
 describe('loose explosives in the blast', () => {
   const aware = knowing({ crates: true });
 

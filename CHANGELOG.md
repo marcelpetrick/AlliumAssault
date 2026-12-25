@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.51] — 2026-12-25
+
+- Fix the hard computer opponent expecting knockouts through the walls of a walled arena.
+
 ## [1.84.50] — 2026-12-25
 
 - Fix computer opponents never throwing the Holy Garlic Grenade under normal or heavy gravity.
