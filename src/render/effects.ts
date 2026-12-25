@@ -448,7 +448,8 @@ export class Effects {
     }
     for (const [id, view] of this.mines) {
       if (live.has(id)) continue;
-      view.node.dispose(false, true);
+      // Only the meshes: the materials belong to every other mine as well.
+      view.node.dispose();
       this.mines.delete(id);
     }
   }
@@ -1156,7 +1157,10 @@ export class Effects {
       node,
       age: 0,
       dispose: () => {
-        node.dispose(false, true);
+        // The stone and the sprout share their materials with every other grave; these are its own.
+        node.dispose();
+        textMat.dispose();
+        ribbonMat.dispose();
         texture.dispose();
       },
     };

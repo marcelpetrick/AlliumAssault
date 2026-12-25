@@ -330,6 +330,40 @@ describe('things lying about', () => {
   });
 });
 
+describe('what is left of the others when one mine or grave goes', () => {
+  /** Every surface under a node, with whether its material is still part of the scene. */
+  const surfaces = (name: string) =>
+    nodes(name).flatMap((node) => node.getChildMeshes().map((part) => [part.name, part.material !== null && scene.materials.includes(part.material)]));
+
+  it('a mine keeps its shell, rim and lamp', () => {
+    const [first, second] = [placeMine(1, 1, 0, 45, 20.3), placeMine(2, 1, 0, 50, 20.3)];
+    game.mines = [first, second];
+    effects.syncMines(game, 0);
+    game.mines = [second];
+    effects.syncMines(game, 0);
+    expect(surfaces('mine')).toEqual([
+      ['mineShell', true],
+      ['mineRim', true],
+      ['mineLight', true],
+    ]);
+  });
+
+  it('a grave keeps its stone, and the one that goes takes its own paint with it', () => {
+    const grave = (id: number) => ({ id, buddy: id, team: 0, name: 'Ruby', body: createBody(50 + id, 20.45, 0.45) });
+    const own = () => ['graveTextMat', 'graveRibbon'].map((name) => scene.materials.filter((m) => m.name === name).length);
+    game.graves = [grave(1), grave(2)];
+    effects.syncGraves(game, 1);
+    expect(own()).toEqual([2, 2]);
+    game.graves = [grave(2)];
+    effects.syncGraves(game, 1);
+    expect(own()).toEqual([1, 1]);
+    const left = surfaces('grave');
+    expect(left.length).toBe(6);
+    expect(left.every(([, painted]) => painted)).toBe(true);
+    expect(scene.textures.filter((t) => t.name === 'graveText').length).toBe(1);
+  });
+});
+
 describe('tools', () => {
   it('the rope runs from its anchor to the buddy and is rebuilt when it bends', () => {
     effects.syncRope(game);

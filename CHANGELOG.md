@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.46] — 2026-12-25
+
+- Fix mines and tombstones losing their colours when another one disappears.
+
 ## [1.84.45] — 2026-12-25
 
 - Give mutation testing more time per runner: the slowest part took 99 of 120 minutes.
