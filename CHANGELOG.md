@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.42] — 2026-12-25
+
+- Release the maintenance of 1.84.11 to 1.84.41:
+  - **Fixed:** trees and ground props are visible again, and the self-destruct alarm sounds once.
+  - **Updated:** Babylon.js 9.40.0 and the development tools; no known vulnerabilities in the dependencies.
+  - **Tests:** 99% line and branch coverage now covers all of `src/`, and mutation testing must score 80%.
+  - **Releases:** a bill of materials in SPDX and CycloneDX format is attached.
+- List six findings of the test work as open tasks.
+
 ## [1.84.41] — 2026-12-25
 
 - Finish the CI run of every push to `master`; a newer push used to cancel it.

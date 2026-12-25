@@ -12,6 +12,13 @@ Status: ☐ open · ☑ done
 
 | #    | Task                                                                                                            | Status | Version        |
 | ---- | --------------------------------------------------------------------------------------------------------------- | ------ | -------------- |
+| T223 | Check whether the AI counts a shove past the wall of a walled arena as a knockout (`shovedOut`)                 | ☐      |                |
+| T222 | Check whether the AI can plan a Holy Garlic Grenade: a resting one may never settle in its simulation           | ☐      |                |
+| T221 | Show the dark leaf of the sprout prop (both leaves in `decorations.ts` share their colours)                     | ☐      |                |
+| T220 | Show the clove ridges of the garlic bulb (`createBulb` updates a mesh that is not updatable)                    | ☐      |                |
+| T219 | Drag the view at the right speed on high-density screens (`pan` in `world.ts` scales the wrong way)             | ☐      |                |
+| T218 | Keep shared materials when one mine or grave is removed (`effects.ts` disposes them for all)                    | ☐      |                |
+| T217 | Release the December maintenance and list its open findings                                                     | ☑      | 1.84.42        |
 | T216 | Finish the CI run of every commit on master                                                                     | ☑      | 1.84.41        |
 | T215 | Gate mutation testing at 80% and publish the score                                                              | ☑      | 1.84.40        |
 | T214 | Attach SPDX and CycloneDX bills of materials to every release                                                   | ☑      | 1.84.39        |
