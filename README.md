@@ -4,6 +4,7 @@
 [![CI](https://github.com/marcelpetrick/AlliumAssault/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/marcelpetrick/AlliumAssault/actions/workflows/ci.yml)
 [![Core line coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fmarcelpetrick.github.io%2FAlliumAssault%2Fbadges%2Fcore-lines.json)](https://github.com/marcelpetrick/AlliumAssault/actions/workflows/pages.yml)
 [![Core branch coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fmarcelpetrick.github.io%2FAlliumAssault%2Fbadges%2Fcore-branches.json)](https://github.com/marcelpetrick/AlliumAssault/actions/workflows/pages.yml)
+[![Mutation score](https://img.shields.io/endpoint?url=https%3A%2F%2Fmarcelpetrick.github.io%2FAlliumAssault%2Fbadges%2Fmutation-score.json)](https://github.com/marcelpetrick/AlliumAssault/actions/workflows/mutation.yml)
 [![GitHub Pages](https://img.shields.io/github/actions/workflow/status/marcelpetrick/AlliumAssault/pages.yml?label=GitHub%20Pages&logo=github)](https://github.com/marcelpetrick/AlliumAssault/actions/workflows/pages.yml)
 [![Release](https://img.shields.io/github/v/release/marcelpetrick/AlliumAssault)](https://github.com/marcelpetrick/AlliumAssault/releases/latest)
 [![Release build](https://img.shields.io/github/actions/workflow/status/marcelpetrick/AlliumAssault/release.yml?label=Release%20build&logo=github)](https://github.com/marcelpetrick/AlliumAssault/actions/workflows/release.yml)
@@ -244,14 +245,20 @@ npm run profile:decisions # measure individual AI attack searches
 npm run e2e          # Playwright in Google Chrome: menus, settings, every weapon, crates, tombstones, sceneries, sounds
 npm run coverage     # Vitest with v8 coverage of everything in src/; HTML report in coverage/
 npm run verify       # lint, typecheck, coverage, production build and Chrome E2E
+npm run mutation     # StrykerJS: change the source in thousands of ways, check that a test notices (hours)
 ```
 
 The page exposes `window.__allium` (`state()`, `startMatch()`, `fastForward()`, `stepFrames()`,
 `project()`) for automated tests.
 
 CI runs on pushes to `master` and on pull requests. It runs the verification gate, checks REUSE
-compliance and lints the workflows with actionlint. The Pages workflow publishes the line and branch
-coverage shown in the badges above, so they describe the last release.
+compliance, lints the workflows with actionlint and validates the bill of materials.
+
+Every push to `master` also runs mutation testing over all of `src/`, spread over 20 runners. It fails
+below a score of 80%, or when a single mutant was left out. A release needs a green run for its commit.
+
+The Pages workflow publishes the line coverage, branch coverage and mutation score shown in the badges
+above, so they describe the last release.
 
 ```bash
 npm run lint:spdx    # every file has SPDX headers or a REUSE.toml annotation

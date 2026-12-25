@@ -7,7 +7,7 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig([
-  { ignores: ['dist', 'node_modules', 'test-results', 'playwright-report', 'coverage'] },
+  { ignores: ['dist', 'node_modules', 'test-results', 'playwright-report', 'coverage', 'reports', '.stryker-tmp'] },
   js.configs.recommended,
   // Type-aware rules: floating promises, unsafe any, unnecessary conditions, misused non-null, …
   tseslint.configs.strictTypeChecked,

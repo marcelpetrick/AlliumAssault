@@ -3,6 +3,9 @@
 dist
 node_modules
 test-results
+coverage
+reports
+.stryker-tmp
 playwright-report
 package-lock.json
 CHANGELOG.md

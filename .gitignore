@@ -6,6 +6,8 @@ dist/
 test-results/
 playwright-report/
 coverage/
+reports/
+.stryker-tmp/
 *.log
 
 # Editor scratch files.

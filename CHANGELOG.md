@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.40] — 2026-12-25
+
+- Test the tests: StrykerJS changes all of `src/` in about 16,000 small ways on every push to `master`
+  and fails below a score of 80%, or when a mutant was left out.
+- Release and Pages need a passed mutation run for their commit; the README shows the score.
+
 ## [1.84.39] — 2026-12-25
 
 - Attach a software bill of materials in SPDX 2.3 and CycloneDX 1.5 format to every release. It lists

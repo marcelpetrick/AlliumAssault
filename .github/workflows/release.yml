@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   release:
@@ -22,6 +23,18 @@ jobs:
         with:
           node-version: 24
           cache: npm
+
+      # Mutation testing takes 20 runners, so it is not repeated here: the tagged commit must already
+      # have passed it on master.
+      - name: Require a passed mutation gate for this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run="$(gh run list --workflow mutation.yml --commit "$GITHUB_SHA" --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
+          if [ -z "$run" ]; then
+            echo "::error::No successful mutation testing run for $GITHUB_SHA. Wait for it on master, then rerun this job."
+            exit 1
+          fi
 
       - run: npm ci
       - run: npm run lint

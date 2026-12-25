@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -31,6 +32,19 @@ jobs:
           node-version: 24
           cache: npm
 
+      # Mutation testing takes 20 runners, so it is not repeated here: the tagged commit must already
+      # have passed it on master.
+      - name: Require a passed mutation gate for this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run="$(gh run list --workflow mutation.yml --commit "$GITHUB_SHA" --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
+          if [ -z "$run" ]; then
+            echo "::error::No successful mutation testing run for $GITHUB_SHA. Wait for it on master, then rerun this job."
+            exit 1
+          fi
+          gh run download "$run" --name mutation-report --dir reports/mutation
+
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
@@ -44,6 +58,7 @@ jobs:
       # Shields.io endpoint files for the README coverage badges, served with the game. After the
       # browser suite, because its web server rebuilds dist/.
       - run: node scripts/coverage-badges.mjs
+      - run: node scripts/mutation-badge.mjs
 
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 

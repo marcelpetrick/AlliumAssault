@@ -12,6 +12,7 @@ Status: ☐ open · ☑ done
 
 | #    | Task                                                                                                            | Status | Version        |
 | ---- | --------------------------------------------------------------------------------------------------------------- | ------ | -------------- |
+| T215 | Gate mutation testing at 80% and publish the score                                                              | ☑      | 1.84.40        |
 | T214 | Attach SPDX and CycloneDX bills of materials to every release                                                   | ☑      | 1.84.39        |
 | T213 | Check sounds, menus, HUD, settings and texts by value                                                           | ☑      | 1.84.38        |
 | T212 | Check effects, scenery, buddies and camera by value                                                             | ☑      | 1.84.37        |
