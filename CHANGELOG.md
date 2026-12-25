@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here. Versions follow SemVer.
 
+## [1.84.52] — 2026-12-25
+
+- Update two pinned development dependencies: katex 0.19.2 and minimatch 11.0.23.
+
 ## [1.84.51] — 2026-12-25
 
 - Fix the hard computer opponent expecting knockouts through the walls of a walled arena.

@@ -12,6 +12,8 @@ Status: ☐ open · ☑ done
 
 | #    | Task                                                                                                            | Status | Version        |
 | ---- | --------------------------------------------------------------------------------------------------------------- | ------ | -------------- |
+| T228 | Arm a resting Holy Garlic Grenade at once under heavy gravity: it waits the full ten seconds now                | ☐      |                |
+| T227 | Update katex and minimatch                                                                                      | ☑      | 1.84.52        |
 | T223 | Stop the AI from counting a shove past the wall of a walled arena as a knockout (`shovedOut`)                   | ☑      | 1.84.51        |
 | T222 | Let the AI plan a Holy Garlic Grenade: a resting one never settled in its simulation                            | ☑      | 1.84.50        |
 | T221 | Show the dark leaf of the sprout prop (both leaves in `decorations.ts` shared their colours)                    | ☑      | 1.84.49        |
